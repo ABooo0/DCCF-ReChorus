@@ -1,0 +1,26 @@
+# 课程原件 PDF（已整理至 docs/01-作业要求/大作业要求.md）
+理论课-大作业要求.pdf
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# 实验产出大文件与缓存
+*.pt
+*.pth
+*.pkl
+ReChorus/log/
+ReChorus/model/
+ReChorus/data/MovieLens_1M/ml-1m/
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

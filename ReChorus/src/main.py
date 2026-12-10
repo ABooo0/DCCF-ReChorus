@@ -21,8 +21,8 @@ from utils import utils
 
 
 def parse_global_args(parser):
-	parser.add_argument('--gpu', type=str, default='0',
-						help='Set CUDA_VISIBLE_DEVICES, default for CPU only')
+	parser.add_argument('--gpu', type=str, default=os.environ.get('CUDA_VISIBLE_DEVICES', '0'),
+						help='Override CUDA_VISIBLE_DEVICES, or pass an empty string for CPU only.')
 	parser.add_argument('--verbose', type=int, default=logging.INFO,
 						help='Logging Level, 0, 10, ..., 50')
 	parser.add_argument('--log_file', type=str, default='',
@@ -40,7 +40,7 @@ def parse_global_args(parser):
 	parser.add_argument('--versioned_cache', action='store_true',
 						help='Keep reader pickles separate across Python, pandas and NumPy versions.')
 	parser.add_argument('--dev_only', action='store_true',
-						help='Tune using training and validation only, without computing test metrics.')
+						help='Read and evaluate train/dev splits only (BaseReader models).')
 	return parser
 
 
@@ -59,9 +59,17 @@ def main():
 	if args.gpu != '' and torch.cuda.is_available():
 		args.device = torch.device('cuda')
 	logging.info('Device: {}'.format(args.device))
+	logging.info('Runtime: Python %s, PyTorch %s, pandas %s, NumPy %s',
+				 sys.version.split()[0], torch.__version__, pd.__version__, np.__version__)
+	if args.device.type == 'cuda':
+		logging.info('GPU: %s (CUDA runtime %s)', torch.cuda.get_device_name(args.device), torch.version.cuda)
 
 	# Read data
 	cache_name = model_name.reader + args.data_appendix
+	if args.dev_only:
+		if model_name.reader != 'BaseReader':
+			raise ValueError('--dev_only requires a model that uses BaseReader')
+		cache_name += '-dev-only'
 	if args.versioned_cache:
 		cache_name += f'-py{sys.version_info.major}{sys.version_info.minor}-pd{pd.__version__}-np{np.__version__}'
 	corpus_path = os.path.join(args.path, args.dataset, cache_name + '.pkl')
@@ -81,6 +89,10 @@ def main():
 		finally:
 			if os.path.exists(temp_path):
 				os.unlink(temp_path)
+	phases = ['train', 'dev'] if args.dev_only else ['train', 'dev', 'test']
+	if args.dev_only and set(corpus.data_df) != set(phases):
+		raise ValueError('Validation-only cache must contain exactly train and dev')
+	logging.info('Data splits: %s', ','.join(phases))
 
 	# Define model
 	model = model_name(args, corpus).to(args.device)
@@ -89,7 +101,6 @@ def main():
 
 	# Define dataset
 	data_dict = dict()
-	phases = ['train', 'dev'] if args.dev_only else ['train', 'dev', 'test']
 	for phase in phases:
 		data_dict[phase] = model_name.Dataset(model, corpus, phase)
 		data_dict[phase].prepare()

@@ -52,6 +52,7 @@ class DCCF(GeneralModel):
         graph = torch.sparse_coo_tensor(torch.stack((head, tail)), values, (len(degree), len(degree)))
         self.register_buffer("graph", graph.coalesce(), persistent=False)
         self.cached_embeddings = None
+        self.diagnostic_losses = None
 
     def edge_priors(self, args, edges):
         return torch.ones(2 * len(edges)), None
@@ -64,6 +65,9 @@ class DCCF(GeneralModel):
     def load_state_dict(self, *args, **kwargs):
         self.cached_embeddings = None
         return super().load_state_dict(*args, **kwargs)
+
+    def route_intent(self, features, prototypes):
+        return (features @ prototypes).softmax(1)
 
     def adaptive(self, view, features):
         normalized = F.normalize(view, dim=1)
@@ -86,8 +90,8 @@ class DCCF(GeneralModel):
             channels = []
             if self.use_int or self.use_iaa:
                 user, item = features.split((self.user_num, self.item_num))
-                intent = torch.cat(((user @ self.user_intent).softmax(1) @ self.user_intent.T,
-                                    (item @ self.item_intent).softmax(1) @ self.item_intent.T))
+                intent = torch.cat((self.route_intent(user, self.user_intent) @ self.user_intent.T,
+                                    self.route_intent(item, self.item_intent) @ self.item_intent.T))
                 if self.use_int:
                     channels.append(intent)
             if self.use_gaa:
@@ -133,10 +137,48 @@ class DCCF(GeneralModel):
         ranking = F.softplus(scores[:, 1:] - scores[:, :1]).mean()
         ego = self.user_embedding(out["users"]).square().sum() + self.item_embedding(out["items"]).square().sum()
         centers = self.user_intent.square().sum() + self.item_intent.square().sum()
-        loss = ranking + self.emb_reg * ego + self.cen_reg * centers
+        emb_loss, cen_loss = self.emb_reg * ego, self.cen_reg * centers
+        loss = ranking + emb_loss + cen_loss
+        cl_loss = None
         if self.ssl_reg:
-            loss = loss + self.ssl_reg * self.contrast(out["views"], out["users"], out["positive"])
+            cl_loss = self.ssl_reg * self.contrast(out["views"], out["users"], out["positive"])
+            loss = loss + cl_loss
+        if self.diagnostic_losses is not None:
+            with torch.no_grad():
+                self.diagnostic_losses += torch.stack(
+                    (ranking, emb_loss, cen_loss, cl_loss if cl_loss is not None else loss.new_zeros(()))
+                )
+                self.diagnostic_batches += 1
         return loss
+
+    def start_epoch_diagnostics(self):
+        self.diagnostic_losses = self.user_intent.new_zeros(4)
+        self.diagnostic_batches = 0
+
+    @torch.no_grad()
+    def epoch_diagnostics(self):
+        loss_keys = ("bpr_loss", "emb_loss", "cen_loss", "cl_loss")
+        stats = dict(zip(loss_keys, (self.diagnostic_losses / self.diagnostic_batches).tolist()))
+        self.diagnostic_losses = None
+        output = self.cached_embeddings if self.cached_embeddings is not None else self.propagate()[0]
+        nodes = self.head.unique()
+        initial = torch.cat((self.user_embedding.weight, self.item_embedding.weight))
+        stats["mean_output_norm"] = float(output[nodes].norm(dim=1).mean())
+        stats["mean_initial_norm"] = float(initial[nodes].norm(dim=1).mean())
+        for side, ids, weight, prototype in (
+            ("user", nodes[nodes < self.user_num], self.user_embedding.weight, self.user_intent),
+            ("item", nodes[nodes >= self.user_num] - self.user_num, self.item_embedding.weight, self.item_intent),
+        ):
+            probs = self.route_intent(weight[ids], prototype).double()
+            mean = probs.mean(0)
+            mean_entropy = -(mean * mean.clamp_min(1e-12).log()).sum()
+            node_entropy = -(probs * probs.clamp_min(1e-12).log()).sum(1).mean()
+            stats[f"mean_prototype_norm_{side}"] = float(prototype.norm(dim=0).mean())
+            stats[f"mean_top_probability_{side}"] = float(probs.max(1).values.mean())
+            stats[f"mean_assignment_entropy_{side}"] = float(node_entropy)
+            stats[f"effective_intents_{side}"] = float(mean_entropy.exp())
+            stats[f"mutual_information_{side}"] = float(mean_entropy - node_entropy)
+        return stats
 
     class Dataset(GeneralModel.Dataset):
         def _get_feed_dict(self, index):

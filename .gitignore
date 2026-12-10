@@ -21,6 +21,8 @@ ReChorus/data/MovieLens_1M/ml-1m/
 ReChorus/data/ML_1MTOPK/
 ReChorus/data/Grocery_noise*/
 ReChorus/*-run-console.tmp
+.hpc-runs/
+results/v2/*.lock
 
 # IDE / OS
 .vscode/

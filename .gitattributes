@@ -1,0 +1,2 @@
+experiments/hpc/*.sh text eol=lf
+experiments/hpc/*.sbatch text eol=lf

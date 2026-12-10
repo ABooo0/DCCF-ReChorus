@@ -2,6 +2,7 @@
 
 import os
 import gc
+import json
 import torch
 import torch.nn as nn
 import logging
@@ -46,6 +47,8 @@ class BaseRunner(object):
 							help='metrics: NDCG, HR')
 		parser.add_argument('--main_metric', type=str, default='',
 							help='Main metric to determine the best model.')
+		parser.add_argument('--diagnostics', action='store_true',
+							help='Log per-epoch training diagnostics for DCCF-family models.')
 		return parser
 
 	@staticmethod
@@ -82,6 +85,8 @@ class BaseRunner(object):
 		self.epoch = args.epoch
 		self.check_epoch = args.check_epoch
 		self.test_epoch = args.test_epoch
+		self.diagnostics = getattr(args, 'diagnostics', False)
+		self.dev_only = getattr(args, 'dev_only', False)
 		self.early_stop = args.early_stop
 		self.learning_rate = args.lr
 		self.batch_size = args.batch_size
@@ -115,6 +120,8 @@ class BaseRunner(object):
 
 	def train(self, data_dict: Dict[str, BaseModel.Dataset]):
 		model = data_dict['train'].model
+		if self.diagnostics and not hasattr(model, 'epoch_diagnostics'):
+			raise ValueError('--diagnostics requires a DCCF-family model')
 		main_metric_results, dev_results = list(), list()
 		self._check_time(start=True)
 		try:
@@ -123,6 +130,8 @@ class BaseRunner(object):
 				self._check_time()
 				gc.collect()
 				torch.cuda.empty_cache()
+				if self.diagnostics:
+					model.start_epoch_diagnostics()
 				loss = self.fit(data_dict['train'], epoch=epoch + 1)
 				if np.isnan(loss):
 					logging.info("Loss is Nan. Stop training at %d."%(epoch+1))
@@ -134,7 +143,9 @@ class BaseRunner(object):
 					utils.check(model.check_list)
 
 				# Record dev results
-				dev_result = self.evaluate(data_dict['dev'], [self.main_topk], self.metrics)
+				dev_topk = sorted({self.main_topk, 10}) if self.diagnostics else [self.main_topk]
+				dev_metrics = list(dict.fromkeys([*self.metrics, 'NDCG'])) if self.diagnostics else self.metrics
+				dev_result = self.evaluate(data_dict['dev'], dev_topk, dev_metrics)
 				dev_results.append(dev_result)
 				main_metric_results.append(dev_result[self.main_metric])
 				logging_str = 'Epoch {:<5} loss={:<.4f} [{:<3.1f} s]	dev=({})'.format(
@@ -148,11 +159,18 @@ class BaseRunner(object):
 				logging_str += ' [{:<.1f} s]'.format(testing_time)
 
 				# Save model and early stop
-				if max(main_metric_results) == main_metric_results[-1] or \
+				improved = max(main_metric_results) == main_metric_results[-1]
+				if self.dev_only and improved:
+					improved = main_metric_results.index(main_metric_results[-1]) == epoch
+				if improved or \
 						(hasattr(model, 'stage') and model.stage == 1):
 					model.save_model()
 					logging_str += ' *'
 				logging.info(logging_str)
+				if self.diagnostics:
+					stats = {'epoch': epoch + 1, 'dev_NDCG@10': float(dev_result['NDCG@10']),
+							 **model.epoch_diagnostics()}
+					logging.info('Training diagnostics: %s', json.dumps(stats, allow_nan=False))
 
 				if self.early_stop > 0 and self.eval_termination(main_metric_results):
 					logging.info("Early stop at %d based on dev result." % (epoch + 1))

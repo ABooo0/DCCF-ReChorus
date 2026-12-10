@@ -25,11 +25,12 @@ class BaseReader(object):
         self.sep = args.sep
         self.prefix = args.path
         self.dataset = args.dataset
+        self.phases = ('train', 'dev') if getattr(args, 'dev_only', False) else ('train', 'dev', 'test')
         self._read_data()
 
         self.train_clicked_set = dict()  # store the clicked item set of each user in training set
         self.residual_clicked_set = dict()  # store the residual clicked item set of each user
-        for key in ['train', 'dev', 'test']:
+        for key in self.phases:
             df = self.data_df[key]
             for uid, iid in zip(df['user_id'], df['item_id']):
                 if uid not in self.train_clicked_set:
@@ -43,7 +44,7 @@ class BaseReader(object):
     def _read_data(self):
         logging.info('Reading data from \"{}\", dataset = \"{}\" '.format(self.prefix, self.dataset))
         self.data_df = dict()
-        for key in ['train', 'dev', 'test']:
+        for key in self.phases:
             self.data_df[key] = pd.read_csv(os.path.join(self.prefix, self.dataset, key + '.csv'), sep=self.sep).reset_index(drop=True).sort_values(by = ['user_id','time'])
             self.data_df[key] = utils.eval_list_columns(self.data_df[key])
 
@@ -51,11 +52,14 @@ class BaseReader(object):
         key_columns = ['user_id','item_id','time']
         if 'label' in self.data_df['train'].columns: # Add label for CTR prediction
             key_columns.append('label')
-        self.all_df = pd.concat([self.data_df[key][key_columns] for key in ['train', 'dev', 'test']])
+        self.all_df = pd.concat([self.data_df[key][key_columns] for key in self.phases])
         self.n_users, self.n_items = self.all_df['user_id'].max() + 1, self.all_df['item_id'].max() + 1
-        for key in ['dev', 'test']:
+        for key in self.phases[1:]:
             if 'neg_items' in self.data_df[key]:
                 neg_items = np.array(self.data_df[key]['neg_items'].tolist())
+                if 'test' not in self.phases:
+                    # The fixed validation candidates can contain catalogue IDs with no train/dev positive.
+                    self.n_items = max(self.n_items, neg_items.max(initial=0) + 1)
                 assert (neg_items >= self.n_items).sum() == 0  # assert negative items don't include unseen ones
         logging.info('"# user": {}, "# item": {}, "# entry": {}'.format(
             self.n_users - 1, self.n_items - 1, len(self.all_df)))

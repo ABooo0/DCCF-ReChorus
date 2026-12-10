@@ -16,6 +16,7 @@
 |---|---|---|
 | `docs/01-作业要求/` | [大作业要求.md](docs/01-作业要求/大作业要求.md) | 课程要求整理、本组选题与提交自查清单 |
 | `docs/02-方案设计/` | [DCCF复现与创新方案.md](docs/02-方案设计/DCCF复现与创新方案.md) | 整体架构、ReChorus 移植方案、对比实验设计、TIDCCF 创新点、超算策略与分工 |
+| `docs/02-方案设计/` | [DCCF与TIDCCF深度优化计划.md](docs/02-方案设计/DCCF与TIDCCF深度优化计划.md) | 基于 v1 审计结果的 v2 五阶段优化路线（收敛修复、余弦意图路由、时间先验适配、正式实验与报告升级） |
 | `docs/03-论文与框架解读/` | [DCCF与ReChorus要点.md](docs/03-论文与框架解读/DCCF与ReChorus要点.md) | DCCF 核心公式/代码分析与 ReChorus 框架机制、数据集统计笔记 |
 | `docs/04-实验记录/` | [README.md](docs/04-实验记录/README.md) | 本地运行结果、数据检查与 E1–E9 实验记录索引 |
 | `docs/05-报告/` | [README.md](docs/05-报告/README.md) | 期末报告提纲与草稿目录（待后期补充） |

@@ -1,0 +1,2 @@
+dataset,model,seed,epoch_limit,diagnostics,lr,batch_size,temp,ssl_reg,emb_reg,cen_reg,n_intents,n_layers,best_epoch,dev_sampled_NDCG@10,dev_full_NDCG@10,log
+Grocery_and_Gourmet_Food,DCCF,0,80,True,0.001,2048,1.0,0.001,2.5e-05,0.005,128,2,2,0.3343,0.02920944,ReChorus/log/E5v2-control/DCCF-Grocery_and_Gourmet_Food-s0-2ea465e5a1164228.txt

@@ -1,0 +1,2 @@
+dataset,model,seed,epoch_limit,diagnostics,lr,batch_size,temp,ssl_reg,emb_reg,cen_reg,n_intents,n_layers,best_epoch,dev_sampled_NDCG@10,dev_full_NDCG@10,log
+ML_1MTOPK,DCCF,0,80,True,0.001,2048,1.0,0.001,2.5e-05,0.005,128,2,3,0.3232,0.03774222,ReChorus/log/E5v2-control/DCCF-ML_1MTOPK-s0-1d53071e1d67c7d7.txt

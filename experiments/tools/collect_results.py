@@ -7,7 +7,7 @@ import re
 
 ROOT = Path(__file__).resolve().parents[2]
 METRICS = [f"{metric}@{k}" for k in (5, 10, 20) for metric in ("HR", "NDCG")]
-V2_FORMAL_STAGE = re.compile(r"E[1-478]v2(?:-[A-Za-z0-9_-]+)?$")
+V2_FORMAL_STAGE = re.compile(r"E[1-47]v2(?:-[A-Za-z0-9_-]+)?$")
 
 
 def read_result(path):

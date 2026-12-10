@@ -1,0 +1,17 @@
+dataset,model,variant,seeds,runs,HR@10_mean,HR@10_sample_sd,NDCG@10_mean,NDCG@10_sample_sd
+Grocery_and_Gourmet_Food,DCCF,E3-no-cl-temp1-ssl0.001,0,1,0.470900,,0.282800,
+Grocery_and_Gourmet_Food,DCCF,E3-no-gaa-temp1-ssl0.001,0,1,0.471100,,0.280900,
+Grocery_and_Gourmet_Food,DCCF,E3-no-iaa-temp1-ssl0.001,0,1,0.470300,,0.281300,
+Grocery_and_Gourmet_Food,DCCF,E3-no-int-temp1-ssl0.001,0,1,0.467300,,0.282000,
+Grocery_and_Gourmet_Food,DCCF,main,"0,1,2",3,0.465133,0.004750,0.278433,0.004278
+Grocery_and_Gourmet_Food,TIDCCF,E4-intent-only-temp1-ssl0.001,"0,1,2",3,0.464333,0.005164,0.278000,0.004371
+Grocery_and_Gourmet_Food,TIDCCF,E4-time-only-temp1-ssl0.001,"0,1,2",3,0.462500,0.006710,0.277000,0.004700
+Grocery_and_Gourmet_Food,TIDCCF,main,"0,1,2",3,0.462167,0.006574,0.276900,0.004651
+ML_1MTOPK,DCCF,E3-no-cl-temp1-ssl0.001,0,1,0.530800,,0.296900,
+ML_1MTOPK,DCCF,E3-no-gaa-temp1-ssl0.001,0,1,0.537400,,0.298700,
+ML_1MTOPK,DCCF,E3-no-iaa-temp1-ssl0.001,0,1,0.536000,,0.298100,
+ML_1MTOPK,DCCF,E3-no-int-temp1-ssl0.001,0,1,0.531800,,0.298000,
+ML_1MTOPK,DCCF,main,"0,1,2",3,0.526233,0.003664,0.292367,0.003630
+ML_1MTOPK,TIDCCF,E4-intent-only-temp1-ssl0.001,0,1,0.530100,,0.296600,
+ML_1MTOPK,TIDCCF,E4-time-only-temp1-ssl0.001,"0,1",2,0.526800,0.004667,0.292700,0.005657
+ML_1MTOPK,TIDCCF,main,"0,1,2",3,0.524533,0.005472,0.290967,0.004283

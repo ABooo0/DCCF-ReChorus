@@ -1,0 +1,2 @@
+dataset,stage,metric,pairs,delta_seed0,delta_seed1,delta_seed2,mean_delta,t,df,p_two_sided
+ML_1MTOPK,E1-temp1-ssl0.001,sampled_test_NDCG@10,3,-0.00053971,-0.00270756,-0.00091470,-0.00138732,-2.073928,2,0.17380453

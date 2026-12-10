@@ -1,0 +1,6 @@
+dataset,model,seed,epoch_limit,best_epoch,temp,ssl_reg,n_intents,time_window,dev_NDCG@10,dev_HR@10,log
+Grocery_and_Gourmet_Food,DCCF,0,8,2,1.0,0.001,16,,0.3381,0.5297,ReChorus/log/E5/DCCF-Grocery_and_Gourmet_Food-s0-temp1-ssl0.001-K16-L10-epochs8.txt
+Grocery_and_Gourmet_Food,DCCF,0,8,2,1.0,0.001,32,,0.3356,0.5254,ReChorus/log/E5/DCCF-Grocery_and_Gourmet_Food-s0-temp1-ssl0.001-K32-L10-epochs8.txt
+Grocery_and_Gourmet_Food,DCCF,0,8,2,1.0,0.001,64,,0.3345,0.5244,ReChorus/log/E5/DCCF-Grocery_and_Gourmet_Food-s0-temp1-ssl0.001-K64-L10-epochs8.txt
+Grocery_and_Gourmet_Food,DCCF,0,8,2,1.0,0.001,128,,0.3343,0.5244,ReChorus/log/E5/DCCF-Grocery_and_Gourmet_Food-s0-temp1-ssl0.001-K128-L10-epochs8.txt
+Grocery_and_Gourmet_Food,DCCF,0,8,2,1.0,0.001,256,,0.3342,0.5206,ReChorus/log/E5/DCCF-Grocery_and_Gourmet_Food-s0-temp1-ssl0.001-K256-L10-epochs8.txt

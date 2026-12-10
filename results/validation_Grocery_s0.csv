@@ -1,0 +1,7 @@
+dataset,model,seed,epoch_limit,best_epoch,temp,ssl_reg,n_intents,dev_NDCG@10,dev_HR@10,log
+Grocery_and_Gourmet_Food,DCCF,0,8,2,1.0,0.001,128,0.3343,0.5244,ReChorus/log/E5/DCCF-Grocery_and_Gourmet_Food-s0-temp1-ssl0.001-K128-L10-epochs8.txt
+Grocery_and_Gourmet_Food,DCCF,0,8,2,0.2,0.001,128,0.3320,0.5196,ReChorus/log/E5/DCCF-Grocery_and_Gourmet_Food-s0-temp0.2-ssl0.001-K128-L10-epochs8.txt
+Grocery_and_Gourmet_Food,DCCF,0,8,2,1.0,0.01,128,0.3269,0.5128,ReChorus/log/E5/DCCF-Grocery_and_Gourmet_Food-s0-temp1-ssl0.01-K128-L10-epochs8.txt
+Grocery_and_Gourmet_Food,DCCF,0,8,1,1.0,0.1,128,0.3005,0.4763,ReChorus/log/E5/DCCF-Grocery_and_Gourmet_Food-s0-temp1-ssl0.1-K128-L10-epochs8.txt
+Grocery_and_Gourmet_Food,DCCF,0,8,1,0.2,0.01,128,0.3001,0.4695,ReChorus/log/E5/DCCF-Grocery_and_Gourmet_Food-s0-temp0.2-ssl0.01-K128-L10-epochs8.txt
+Grocery_and_Gourmet_Food,DCCF,0,8,4,0.2,0.1,128,0.1475,0.2462,ReChorus/log/E5/DCCF-Grocery_and_Gourmet_Food-s0-temp0.2-ssl0.1-K128-L10-epochs8.txt

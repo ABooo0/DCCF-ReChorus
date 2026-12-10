@@ -12,6 +12,7 @@ import torch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 import full_rank
 from diagnose_training import records
+from intent_analysis import analyze
 
 
 class TestValidationOnly(unittest.TestCase):
@@ -45,7 +46,10 @@ class TestValidationOnly(unittest.TestCase):
             self.assertEqual(len(records(log)), 1)
             with patch.object(full_rank, "ROOT", root):
                 row, = full_rank.evaluate(log, torch.device("cpu"))
+                intent_rows = list(analyze(log, dev_only=True))
             self.assertEqual((row["split"], row["rows"]), ("dev", 2))
+            self.assertEqual({row["side"] for row in intent_rows}, {"user", "item"})
+            self.assertTrue(all(row["prototypes"] == 2 for row in intent_rows))
 
 
 if __name__ == "__main__":

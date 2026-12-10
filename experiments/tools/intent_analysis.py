@@ -11,8 +11,8 @@ from full_rank import load_run
 
 
 @torch.no_grad()
-def analyze(log):
-    model, name, corpus = load_run(log, torch.device("cpu"))
+def analyze(log, *, dev_only=False):
+    model, name, corpus = load_run(log, torch.device("cpu"), dev_only=dev_only)
     if name not in ("DCCF", "TIDCCF"):
         raise ValueError(f"{name} has no intent prototypes")
     train = corpus.data_df["train"]

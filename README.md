@@ -49,10 +49,9 @@ DCCF-ReChorus/
 - [x] 移植纯 PyTorch 版 DCCF，完成前向、梯度、对比损失与缓存测试
 - [x] 实现 TIDCCF 的训练边时间先验、原型均匀性与分配均衡
 - [x] 完成两个数据集七模型的[多种子主对比](docs/04-实验记录/E1-主对比.md)，38 份正式结果均完成采样与全量评测
-- [ ] 配置超算运行环境
-- [x] 完成两个数据集种子 0 的通道与模块消融，以及 Grocery 的三种子模块消融、敏感性和噪声实验
-- [ ] 补齐 MovieLens 的三种子模块消融
-- [ ] 整理实验图表、撰写报告并公开仓库
+- [x] 完成两个数据集种子 0 的 DCCF 通道消融和三个种子的 TIDCCF 模块消融，均有采样和全量排序
+- [x] 完成 Grocery 的敏感性和噪声实验，以及两个数据集的分组、效率和原型诊断
+- [x] 完成期末报告正文与结果图表，报告随本地提交包交付
 
 ## 运行与复核
 
@@ -81,4 +80,4 @@ python experiments/tools/summarize_main.py
 
 在 Grocery 上调节对比损失时，`python experiments/tune_dccf.py --dataset Grocery_and_Gourmet_Food --epochs 8` 只评估验证集。固定选定的参数后，用 `run_main.py` 的 `--temp 1 --ssl-reg 0.001` 重训并测试。相应结果和原始参数的结果保存在不同目录。
 
-运行记录见 [实验索引](docs/04-实验记录/README.md)。`results/local_runs.csv` 收录完整日志中的最终 dev/test 指标。`smoke` 为一轮流程验证，`E1` 为按验证集 NDCG@10 选轮的主对比。原生训练日志、推荐列表与模型权重分别保存在本机的 `ReChorus/log/` 和 `ReChorus/model/`。
+运行记录见 [实验索引](docs/04-实验记录/README.md)。`results/local_runs.csv` 收录完整日志中的最终 dev/test 指标。`smoke` 为一轮流程验证，`E1` 为按验证集 NDCG@10 选轮的主对比。已归档的原生日志可从 `results/native_logs.zip` 恢复。新训练的日志、推荐列表和模型权重分别写入 `ReChorus/log/` 和 `ReChorus/model/`。

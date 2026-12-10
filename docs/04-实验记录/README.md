@@ -48,7 +48,7 @@ Grocery 开发起点采用 64 维、2 层、128 个原型、温度 0.2、batch 2
 
 ### E3 与 E4 消融
 
-两个数据集的通道与创新模块消融均已完成种子 0。Grocery 的创新模块另有三个种子的均值。[Grocery 消融](E3-E4-Grocery消融.md) · [MovieLens 消融](E3-E4-MovieLens消融.md) · [按已完成种子统计的消融汇总](../../results/ablation_summary.csv)
+两个数据集的 DCCF 通道消融均已完成种子 0。TIDCCF 的两个独立模块在两个数据集上均完成种子 0、1、2 的采样和全量排序。[Grocery 消融](E3-E4-Grocery消融.md) · [MovieLens 消融](E3-E4-MovieLens消融.md) · [采样消融汇总](../../results/ablation_summary.csv)
 
 ### E5 原型数量与时间窗口
 

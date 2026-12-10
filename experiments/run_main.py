@@ -27,6 +27,7 @@ ABLATIONS = {
     "no-gaa": ("DCCF", ["--use_gaa", "0"]),
     "no-iaa": ("DCCF", ["--use_iaa", "0"]),
     "no-cl": ("DCCF", ["--ssl_reg", "0"]),
+    "matched-capacity": ("DCCF", []),
     "time-only": ("TIDCCF", ["--proto_reg", "0", "--balance_reg", "0", "--intent_routing", "dot"]),
     "intent-only": ("TIDCCF", ["--time_mode", "none"]),
 }
@@ -168,7 +169,7 @@ def main():
         applicable_model, overrides = ABLATIONS[args.ablation]
         if args.models != [applicable_model]:
             parser.error(f"--ablation {args.ablation} requires --models {applicable_model}")
-        study = "E3" if applicable_model == "DCCF" else "E4"
+        study = "E3" if applicable_model == "DCCF" and args.ablation != "matched-capacity" else "E4"
         if any(ds.startswith("Grocery_noise") for ds in args.datasets):
             parser.error("Run ablations on the clean datasets")
     label = ""

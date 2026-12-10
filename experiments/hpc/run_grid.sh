@@ -47,6 +47,10 @@ fi
 cd "$work"
 mkdir -p results/v2
 "$python_bin" -u "$entry" "${fields[@]:1}"
+if [[ "${fields[0]}" == main ]]; then
+    mapfile -d '' training_logs < <(find ReChorus/log -maxdepth 2 -type f -name '*.txt' ! -name '*.attempt*.txt' -print0 | sort -z)
+    "$python_bin" -u experiments/tools/full_rank.py "${training_logs[@]}" --output "results/v2/full_rank_${grid_id:0:16}_${index}.csv"
+fi
 entries=(ReChorus/log results/v2)
 [[ ! -d ReChorus/model ]] || entries+=(ReChorus/model)
 archive="$run_root/$tag.tar.gz"

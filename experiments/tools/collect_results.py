@@ -7,6 +7,7 @@ import re
 
 ROOT = Path(__file__).resolve().parents[2]
 METRICS = [f"{metric}@{k}" for k in (5, 10, 20) for metric in ("HR", "NDCG")]
+V2_FORMAL_STAGE = re.compile(r"E[1-478]v2(?:-[A-Za-z0-9_-]+)?$")
 
 
 def read_result(path):
@@ -40,21 +41,29 @@ def read_result(path):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output", type=Path, default=ROOT / "results/local_runs.csv")
+    parser.add_argument("--version", choices=("v1", "v2"), default="v1")
+    parser.add_argument("--output", type=Path)
     args = parser.parse_args()
+    output = args.output or ROOT / ("results/v2/local_runs.csv" if args.version == "v2" else "results/local_runs.csv")
     rows = []
     for stage in sorted((ROOT / "ReChorus/log").iterdir()):
-        if stage.name in ("local", "smoke", "E1", "E7") or stage.name.startswith(("smoke-", "E1-", "E3-", "E4-", "E7-")):
+        if args.version == "v2":
+            include = V2_FORMAL_STAGE.fullmatch(stage.name)
+        else:
+            include = not re.match(r"(?:smoke-)?E[1-9]v2(?:-|$)", stage.name) and (
+                stage.name in ("local", "smoke", "E1", "E7") or
+                stage.name.startswith(("smoke-", "E1-", "E3-", "E4-", "E7-")))
+        if include:
             for path in sorted(stage.glob("*.txt")):
                 rows.extend(read_result(path))
     if not rows:
         raise SystemExit("No completed runs")
-    args.output.parent.mkdir(parents=True, exist_ok=True)
-    with args.output.open("w", newline="", encoding="utf-8") as dest:
+    output.parent.mkdir(parents=True, exist_ok=True)
+    with output.open("w", newline="", encoding="utf-8") as dest:
         writer = csv.DictWriter(dest, fieldnames=rows[0])
         writer.writeheader()
         writer.writerows(rows)
-    print(f"Saved {len(rows)//2} completed runs to {args.output}")
+    print(f"Saved {len(rows)//2} completed runs to {output}")
 
 
 if __name__ == "__main__":

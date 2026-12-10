@@ -1,5 +1,6 @@
 """Aggregate ticked-off main comparisons using the validation-selected configuration."""
 
+import argparse
 import csv
 from collections import defaultdict
 from pathlib import Path
@@ -45,13 +46,52 @@ def eligible_runs(results):
     return groups
 
 
-def main():
+def v2_runs(results, tag):
+    baseline_names = {"POP", "BPRMF", "LightGCN", "BUIR", "DirectAU"}
+    groups = defaultdict(dict, {key: rows.copy() for key, rows in eligible_runs(results.parent).items()
+                                if key[1] in baseline_names})
+    stage = f"E1v2-{tag}"
+    observed = set()
+    for row in read_csv(results / "local_runs.csv"):
+        if row["stage"] != stage or row["split"] != "test":
+            continue
+        key = row["dataset"], row["model"]
+        seed = int(row["seed"])
+        if (key, seed) in observed:
+            raise ValueError(f"Duplicate result for {key}, seed {seed}, {stage}")
+        groups[key][seed] = row
+        observed.add((key, seed))
+    if not observed:
+        raise ValueError(f"No completed main tests for {stage}")
+    return groups
+
+
+def summary_arguments(parser):
+    parser.add_argument("--version", choices=("v1", "v2"), default="v1")
+    parser.add_argument("--tag", help="The frozen E1v2 tag")
+
+
+def select_runs(parser, args):
     results = ROOT / "results"
-    groups = eligible_runs(results)
+    if args.version == "v2":
+        if not args.tag:
+            parser.error("--version v2 requires --tag")
+        results /= "v2"
+        return results, v2_runs(results, args.tag)
+    return results, eligible_runs(results)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    summary_arguments(parser)
+    args = parser.parse_args()
+    results, groups = select_runs(parser, args)
     summary = []
     for (dataset, model), runs in sorted(groups.items()):
         result = {"dataset": dataset, "model": model, "runs": len(runs),
                   "seeds": ",".join(str(x) for x in sorted(runs))}
+        if args.version == "v2":
+            result["source_stages"] = ",".join(sorted({row["stage"] for row in runs.values()}))
         for key in METRICS:
             values = [float(r[key]) for r in runs.values()]
             result[f"{key}_mean"] = f"{mean(values):.6f}"

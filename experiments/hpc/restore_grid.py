@@ -12,7 +12,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from run_main import ROOT, run_lock
 
 
-V2_STAGE = re.compile(r"(?:smoke-)?E[13457]v2(?:-[A-Za-z0-9_-]+)?$")
+V2_STAGE = re.compile(r"(?:smoke-)?E[1-57]v2(?:-[A-Za-z0-9_-]+)?$")
 
 
 def destination(name, tables_dir):

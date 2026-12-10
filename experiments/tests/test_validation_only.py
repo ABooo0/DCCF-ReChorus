@@ -51,6 +51,59 @@ class TestValidationOnly(unittest.TestCase):
             self.assertEqual({row["side"] for row in intent_rows}, {"user", "item"})
             self.assertTrue(all(row["prototypes"] == 2 for row in intent_rows))
 
+    def test_full_catalogue_checkpoint_is_saved_before_the_test_split_is_read(self):
+        src = Path(__file__).resolve().parents[2] / "ReChorus/src"
+        with TemporaryDirectory() as path:
+            root = Path(path)
+            data = root / "ReChorus/data"
+            dataset = data / "Tiny"
+            dataset.mkdir(parents=True)
+            (dataset / "train.csv").write_text(
+                "user_id\titem_id\ttime\n1\t1\t1\n1\t2\t2\n2\t1\t1\n2\t3\t2\n", encoding="utf-8",
+            )
+            (dataset / "dev.csv").write_text(
+                "user_id\titem_id\ttime\tneg_items\n1\t3\t3\t[4,5]\n2\t2\t3\t[4,5]\n", encoding="utf-8",
+            )
+            log_dir = root / "ReChorus/log/E2v2-test"
+            model_dir = root / "ReChorus/model/E2v2-test"
+
+            def train(run):
+                return subprocess.run(
+                    [sys.executable, "main.py", "--model_name", "DCCF", "--dataset", "Tiny",
+                     "--path", str(data), "--log_file", str(log_dir / f"{run}.txt"),
+                     "--model_path", str(model_dir / f"{run}.pt"), "--gpu", "", "--epoch", "2",
+                     "--batch_size", "2", "--emb_size", "4", "--n_intents", "2", "--num_workers", "0",
+                     "--main_metric", "NDCG@10", "--dev_selection", "full", "--test_final_only",
+                     "--save_final_results", "0"],
+                    cwd=src, capture_output=True, text=True,
+                )
+
+            missing_test = train("missing-test")
+            self.assertNotEqual(missing_test.returncode, 0)
+            self.assertIn("test.csv", missing_test.stderr)
+            self.assertTrue((model_dir / "missing-test.pt").is_file())
+            self.assertFalse((dataset / "BaseReader.pkl").exists())
+            self.assertIn("Dev  After Training:", (log_dir / "missing-test.txt").read_text(encoding="utf-8"))
+
+            (dataset / "test.csv").write_text(
+                "user_id\titem_id\ttime\tneg_items\n1\t5\t4\t[2,4]\n2\t4\t4\t[3,5]\n", encoding="utf-8",
+            )
+            completed = train("full-dev")
+            self.assertEqual(completed.returncode, 0, completed.stdout + completed.stderr)
+            log = log_dir / "full-dev.txt"
+            trace = log.read_text(encoding="utf-8")
+            self.assertIn("Dev checkpoint selection: full", trace)
+            self.assertNotIn("Test Before Training", trace)
+            self.assertLess(trace.index("Best Iter(dev)"), trace.index("Test After Training:"))
+            checkpoints = [torch.load(model_dir / f"{name}.pt", weights_only=True)
+                           for name in ("missing-test", "full-dev")]
+            torch.testing.assert_close(*checkpoints, rtol=0, atol=0)
+            with patch.object(full_rank, "ROOT", root):
+                dev, test = full_rank.evaluate(log, torch.device("cpu"))
+                dev_without_test, = full_rank.evaluate(log, torch.device("cpu"), dev_only=True)
+            self.assertEqual(dev, dev_without_test)
+            self.assertEqual(test["split"], "test")
+
 
 if __name__ == "__main__":
     unittest.main()

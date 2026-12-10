@@ -5,6 +5,7 @@ import sys
 import pickle
 import logging
 import argparse
+from copy import copy
 import tempfile
 import numpy as np
 import pandas as pd
@@ -41,7 +42,39 @@ def parse_global_args(parser):
 						help='Keep reader pickles separate across Python, pandas and NumPy versions.')
 	parser.add_argument('--dev_only', action='store_true',
 						help='Read and evaluate train/dev splits only (BaseReader models).')
+	parser.add_argument('--test_final_only', action='store_true',
+						help='Load the test split after restoring the selected checkpoint.')
 	return parser
+
+
+def load_corpus(reader_args):
+	cache_name = model_name.reader + reader_args.data_appendix
+	if reader_args.dev_only:
+		if model_name.reader != 'BaseReader':
+			raise ValueError('Validation without test access requires a model that uses BaseReader')
+		cache_name += '-dev-only'
+	if reader_args.versioned_cache:
+		cache_name += f'-py{sys.version_info.major}{sys.version_info.minor}-pd{pd.__version__}-np{np.__version__}'
+	corpus_path = os.path.join(reader_args.path, reader_args.dataset, cache_name + '.pkl')
+	if not reader_args.regenerate and os.path.exists(corpus_path):
+		logging.info('Load corpus from {}'.format(corpus_path))
+		with open(corpus_path, 'rb') as source:
+			corpus = pickle.load(source)
+	else:
+		corpus = reader_name(reader_args)
+		logging.info('Save corpus to {}'.format(corpus_path))
+		with tempfile.NamedTemporaryFile(dir=os.path.dirname(corpus_path), delete=False) as temp:
+			temp_path = temp.name
+		try:
+			with open(temp_path, 'wb') as dest:
+				pickle.dump(corpus, dest)
+			os.replace(temp_path, corpus_path)
+		finally:
+			if os.path.exists(temp_path):
+				os.unlink(temp_path)
+	if reader_args.dev_only and set(corpus.data_df) != {'train', 'dev'}:
+		raise ValueError('Validation-only cache must contain exactly train and dev')
+	return corpus
 
 
 def main():
@@ -64,34 +97,14 @@ def main():
 	if args.device.type == 'cuda':
 		logging.info('GPU: %s (CUDA runtime %s)', torch.cuda.get_device_name(args.device), torch.version.cuda)
 
-	# Read data
-	cache_name = model_name.reader + args.data_appendix
-	if args.dev_only:
-		if model_name.reader != 'BaseReader':
-			raise ValueError('--dev_only requires a model that uses BaseReader')
-		cache_name += '-dev-only'
-	if args.versioned_cache:
-		cache_name += f'-py{sys.version_info.major}{sys.version_info.minor}-pd{pd.__version__}-np{np.__version__}'
-	corpus_path = os.path.join(args.path, args.dataset, cache_name + '.pkl')
-	if not args.regenerate and os.path.exists(corpus_path):
-		logging.info('Load corpus from {}'.format(corpus_path))
-		with open(corpus_path, 'rb') as source:
-			corpus = pickle.load(source)
-	else:
-		corpus = reader_name(args)
-		logging.info('Save corpus to {}'.format(corpus_path))
-		with tempfile.NamedTemporaryFile(dir=os.path.dirname(corpus_path), delete=False) as temp:
-			temp_path = temp.name
-		try:
-			with open(temp_path, 'wb') as dest:
-				pickle.dump(corpus, dest)
-			os.replace(temp_path, corpus_path)
-		finally:
-			if os.path.exists(temp_path):
-				os.unlink(temp_path)
-	phases = ['train', 'dev'] if args.dev_only else ['train', 'dev', 'test']
-	if args.dev_only and set(corpus.data_df) != set(phases):
-		raise ValueError('Validation-only cache must contain exactly train and dev')
+	if args.dev_only and args.test_final_only:
+		raise ValueError('--dev_only and --test_final_only are mutually exclusive')
+	reader_args = copy(args)
+	reader_args.dev_only = args.dev_only or args.test_final_only
+	if getattr(args, 'dev_selection', 'sampled') == 'full' and not reader_args.dev_only:
+		raise ValueError('Full-catalogue checkpoint selection requires validation without test access')
+	corpus = load_corpus(reader_args)
+	phases = ['train', 'dev'] if reader_args.dev_only else ['train', 'dev', 'test']
 	logging.info('Data splits: %s', ','.join(phases))
 
 	# Define model
@@ -106,10 +119,10 @@ def main():
 		data_dict[phase].prepare()
 
 	# Run model
-	if args.dev_only:
+	if reader_args.dev_only:
 		args.test_epoch = -1
 	runner = runner_name(args)
-	if not args.dev_only:
+	if 'test' in data_dict:
 		logging.info('Test Before Training: ' + runner.print_res(data_dict['test']))
 	if args.load > 0:
 		model.load_model()
@@ -124,6 +137,12 @@ def main():
 	# Evaluate final results
 	eval_res = runner.print_res(data_dict['dev'])
 	logging.info(os.linesep + 'Dev  After Training: ' + eval_res)
+	if args.test_final_only:
+		test_corpus = load_corpus(args)
+		if (test_corpus.n_users, test_corpus.n_items) != (corpus.n_users, corpus.n_items):
+			raise ValueError('The test split and the selected checkpoint use different user or item catalogues')
+		data_dict['test'] = model_name.Dataset(model, test_corpus, 'test')
+		data_dict['test'].prepare()
 	if not args.dev_only:
 		eval_res = runner.print_res(data_dict['test'])
 		logging.info(os.linesep + 'Test After Training: ' + eval_res)

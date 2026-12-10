@@ -139,6 +139,8 @@ def main():
     parser.add_argument("--gpu", help="CUDA_VISIBLE_DEVICES override")
     parser.add_argument("--tag", type=safe_tag, help="Use a separate v2 run directory")
     parser.add_argument("--epochs", type=int, help="Override the model's maximum epochs")
+    parser.add_argument("--dev-selection", choices=("sampled", "full"), default="sampled",
+                        help="Use full-catalogue validation to select checkpoints for E2-v2")
     parser.add_argument("--ablation", choices=ABLATIONS)
     for name, kind in {"lr": float, "batch_size": int, **DCCF_PARAMS, **TIDCCF_PARAMS}.items():
         parser.add_argument("--" + name.replace("_", "-"), type=kind)
@@ -156,7 +158,11 @@ def main():
         parser.error("DCCF parameters require --models DCCF or TIDCCF")
     if set(values) & TIDCCF_PARAMS.keys() and set(args.models) != {"TIDCCF"}:
         parser.error("Time and intent-routing parameters require --models TIDCCF")
-    study = "E1"
+    if args.dev_selection == "full" and (not args.tag or args.ablation or
+                                         set(args.models) - {"DCCF", "TIDCCF"} or
+                                         any(ds.startswith("Grocery_noise") for ds in args.datasets)):
+        parser.error("Full-catalogue checkpoint selection requires a tagged clean-dataset DCCF/TIDCCF run")
+    study = "E2" if args.dev_selection == "full" else "E1"
     overrides = []
     if args.ablation:
         applicable_model, overrides = ABLATIONS[args.ablation]
@@ -198,6 +204,10 @@ def main():
                 dev_only = bool(args.tag and args.smoke)
                 if dev_only:
                     command.append("--dev_only")
+                elif args.tag:
+                    command.append("--test_final_only")
+                if args.dev_selection == "full":
+                    command.extend(("--dev_selection", "full"))
                 run_training(stage, name, command + MODELS[model] + model_options(values) + overrides, env,
                              dev_only=dev_only, require_checkpoint=bool(args.tag) and model != "POP")
 

@@ -13,6 +13,7 @@ from torch.utils.data import DataLoader
 from typing import Dict, List
 
 from utils import utils
+from utils.catalogue import catalogue_ranks, metrics_from_ranks
 from models.BaseModel import BaseModel
 
 
@@ -49,6 +50,8 @@ class BaseRunner(object):
 							help='Main metric to determine the best model.')
 		parser.add_argument('--diagnostics', action='store_true',
 							help='Log per-epoch training diagnostics for DCCF-family models.')
+		parser.add_argument('--dev_selection', choices=('sampled', 'full'), default='sampled',
+							help='Ranking protocol for checkpoint selection and early stopping.')
 		return parser
 
 	@staticmethod
@@ -59,26 +62,9 @@ class BaseRunner(object):
 		:param metrics: metric string list
 		:return: a result dict, the keys are metric@topk
 		"""
-		evaluations = dict()
-		# sort_idx = (-predictions).argsort(axis=1)
-		# gt_rank = np.argwhere(sort_idx == 0)[:, 1] + 1
-		# ↓ As we only have one positive sample, comparing with the first item will be more efficient. 
+		# The first score is the held-out item. Ties count against it.
 		gt_rank = (predictions >= predictions[:,0].reshape(-1,1)).sum(axis=-1)
-		# if (gt_rank!=1).mean()<=0.05: # maybe all predictions are the same
-		# 	predictions_rnd = predictions.copy()
-		# 	predictions_rnd[:,1:] += np.random.rand(predictions_rnd.shape[0], predictions_rnd.shape[1]-1)*1e-6
-		# 	gt_rank = (predictions_rnd > predictions[:,0].reshape(-1,1)).sum(axis=-1)+1
-		for k in topk:
-			hit = (gt_rank <= k)
-			for metric in metrics:
-				key = '{}@{}'.format(metric, k)
-				if metric == 'HR':
-					evaluations[key] = hit.mean()
-				elif metric == 'NDCG':
-					evaluations[key] = (hit / np.log2(gt_rank + 1)).mean()
-				else:
-					raise ValueError('Undefined evaluation metric: {}.'.format(metric))
-		return evaluations
+		return metrics_from_ranks(gt_rank, topk, metrics)
 
 	def __init__(self, args):
 		self.train_models = args.train
@@ -86,7 +72,8 @@ class BaseRunner(object):
 		self.check_epoch = args.check_epoch
 		self.test_epoch = args.test_epoch
 		self.diagnostics = getattr(args, 'diagnostics', False)
-		self.dev_only = getattr(args, 'dev_only', False)
+		self.keep_first_best = getattr(args, 'dev_only', False) or getattr(args, 'test_final_only', False)
+		self.dev_selection = getattr(args, 'dev_selection', 'sampled')
 		self.early_stop = args.early_stop
 		self.learning_rate = args.lr
 		self.batch_size = args.batch_size
@@ -124,6 +111,7 @@ class BaseRunner(object):
 			raise ValueError('--diagnostics requires a DCCF-family model')
 		main_metric_results, dev_results = list(), list()
 		self._check_time(start=True)
+		logging.info('Dev checkpoint selection: %s', self.dev_selection)
 		try:
 			for epoch in range(self.epoch):
 				# Fit
@@ -145,7 +133,11 @@ class BaseRunner(object):
 				# Record dev results
 				dev_topk = sorted({self.main_topk, 10}) if self.diagnostics else [self.main_topk]
 				dev_metrics = list(dict.fromkeys([*self.metrics, 'NDCG'])) if self.diagnostics else self.metrics
-				dev_result = self.evaluate(data_dict['dev'], dev_topk, dev_metrics)
+				if self.dev_selection == 'full':
+					ranks = catalogue_ranks(model, type(model).__name__, data_dict['dev'].corpus, 'dev')
+					dev_result = metrics_from_ranks(ranks, dev_topk, dev_metrics)
+				else:
+					dev_result = self.evaluate(data_dict['dev'], dev_topk, dev_metrics)
 				dev_results.append(dev_result)
 				main_metric_results.append(dev_result[self.main_metric])
 				logging_str = 'Epoch {:<5} loss={:<.4f} [{:<3.1f} s]	dev=({})'.format(
@@ -160,7 +152,7 @@ class BaseRunner(object):
 
 				# Save model and early stop
 				improved = max(main_metric_results) == main_metric_results[-1]
-				if self.dev_only and improved:
+				if self.keep_first_best and improved:
 					improved = main_metric_results.index(main_metric_results[-1]) == epoch
 				if improved or \
 						(hasattr(model, 'stage') and model.stage == 1):

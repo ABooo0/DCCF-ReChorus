@@ -5,12 +5,15 @@ from pathlib import Path
 import sys
 from types import SimpleNamespace
 import unittest
+from unittest.mock import patch
 
 import pandas as pd
 import torch
 from torch.nn import functional as F
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "ReChorus" / "src"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
+from intent_analysis import analyze
 from models.general.DCCF import DCCF
 from models.general.TIDCCF import TIDCCF
 
@@ -107,16 +110,57 @@ class TestDCCF(unittest.TestCase):
 
     def test_time_prior_and_disabled_modules(self):
         base = make_model(DCCF)
-        ti = make_model(TIDCCF, "--time_mode", "none", "--proto_reg", "0", "--balance_reg", "0")
+        ti = make_model(TIDCCF, "--time_mode", "none", "--intent_routing", "dot",
+                        "--proto_reg", "0", "--balance_reg", "0")
         ti.load_state_dict(base.state_dict())
         feed = {"user_id": torch.tensor([1, 2]), "item_id": torch.tensor([[2, 4], [3, 2]]),
                 "pos_item": torch.tensor([2, 3])}
-        torch.testing.assert_close(ti.loss(ti(feed)), base.loss(base(feed)))
+        base_out, ti_out = base(feed), ti(feed)
+        torch.testing.assert_close(ti_out["prediction"], base_out["prediction"], rtol=0, atol=0)
+        torch.testing.assert_close(ti.loss(ti_out), base.loss(base_out), rtol=0, atol=0)
         weighted = make_model(TIDCCF, "--time_window", "1", "--beta", "0")
         priors = torch.tensor([-1., 0., 0., -1., 0.]).exp().repeat(2)
         torch.testing.assert_close(weighted.aug_prior, priors)
         weighted.loss(weighted(feed)).backward()
         self.assertTrue(all(p.grad.isfinite().all() for p in weighted.parameters()))
+
+    def test_time_augmentation_leaves_base_graph_unchanged(self):
+        base = make_model(DCCF)
+        aug = make_model(TIDCCF, "--time_mode", "aug", "--time_ref", "global", "--time_window", "1")
+        torch.testing.assert_close(base.graph.to_dense(), aug.graph.to_dense(), rtol=0, atol=0)
+        time = torch.tensor([10., 20., 20., 5., 7.])
+        expected = 0.2 + 0.8 * ((time - time.max()) / 86400).exp()
+        torch.testing.assert_close(aug.aug_prior, expected.repeat(2))
+
+    def test_cosine_routing_is_scale_invariant_with_finite_gradients(self):
+        model = make_model(TIDCCF, "--intent_temp", "0.1")
+        features = torch.randn(3, 4)
+        features[0].zero_()
+        features.requires_grad_()
+        prototypes = model.user_intent
+        actual = model.route_intent(features, prototypes)
+        reference = ((F.normalize(features, dim=1) @ F.normalize(prototypes, dim=0)) / 0.1).softmax(1)
+        torch.testing.assert_close(actual, reference)
+        torch.testing.assert_close(actual, model.route_intent(features * 2.5, prototypes * 0.3))
+        torch.testing.assert_close(actual[0], torch.full((3,), 1 / 3))
+        for grad in torch.autograd.grad(actual[:, 0].sum(), (features, prototypes)):
+            self.assertTrue(grad.isfinite().all())
+
+    @torch.no_grad()
+    def test_intent_analysis_uses_model_routing(self):
+        model = make_model(TIDCCF, "--intent_temp", "0.1").eval()
+        frame = pd.DataFrame({"user_id": [1, 1, 2], "item_id": [1, 2, 3]})
+        corpus = SimpleNamespace(data_df={"train": frame})
+        with patch("intent_analysis.load_run", return_value=(model, "TIDCCF", corpus)):
+            user, item = analyze(Path("E5v2-test/TIDCCF-test-s0.txt"))
+        for row, table, prototypes, ids in (
+            (user, model.user_embedding, model.user_intent, [1, 2]),
+            (item, model.item_embedding, model.item_intent, [1, 2, 3]),
+        ):
+            features = table(torch.tensor(ids))
+            direct = model.route_intent(features, prototypes).double()
+            self.assertAlmostEqual(row["mean_top_probability"], float(direct.max(1).values.mean()), places=12)
+            self.assertGreater(row["mutual_information"], 0)
 
 
 if __name__ == "__main__":

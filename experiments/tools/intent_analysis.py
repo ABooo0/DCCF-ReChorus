@@ -21,19 +21,12 @@ def analyze(log):
         ("item", "item_id", model.item_embedding, model.item_intent)
     ]:
         ids = torch.tensor(train[field].unique(), dtype=torch.long)
-        prototypes = prototypes.double()
-        probs = (table(ids).double() @ prototypes).softmax(1)
-        mean = probs.mean(0)
-        entropy = -(mean * mean.clamp_min(1e-12).log()).sum()
-        row_entropies = -(probs * probs.clamp_min(1e-12).log()).sum(1)
-        unit = F.normalize(prototypes.T, dim=1)
+        stats = model.intent_statistics(table(ids), prototypes)
+        unit = F.normalize(prototypes.T.double(), dim=1)
         pairs = torch.triu_indices(len(unit), len(unit), offset=1)
         cosine = (unit @ unit.T)[pairs[0], pairs[1]]
         yield {"run": log.stem, "stage": log.parent.name, "side": side, "train_nodes": len(ids),
-               "assignment_layer": 1, "mean_prototype_norm": float(prototypes.norm(dim=0).mean()),
-               "mean_top_probability": float(probs.max(dim=1).values.mean()),
-               "prototypes": len(mean), "effective_intents": float(entropy.exp()),
-               "mean_assignment_entropy": float(row_entropies.mean()),
+               "assignment_layer": 1, "prototypes": prototypes.size(1), **stats,
                "mean_pair_cosine": float(cosine.mean()) if len(cosine) else "",
                "max_pair_cosine": float(cosine.max()) if len(cosine) else ""}
 

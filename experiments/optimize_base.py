@@ -42,7 +42,7 @@ def check_rows(rows, dataset, grid, label):
         raise ValueError(f"Expected {len(expected)} completed grid configurations in {label}, got {len(actual)}")
     if any(row["dataset"] != dataset or row["model"] != "DCCF" or row["seed"] != "0" or
            row["epoch_limit"] != "80" or row["diagnostics"] != "True" or
-           not all(0 < float(row[key]) <= 1 for key in METRICS) for row in rows):
+           not all(0 <= float(row[key]) <= 1 for key in METRICS) for row in rows):
         raise ValueError(f"Invalid Phase 1 dataset, protocol or budget in {label}")
     return rows
 
@@ -58,6 +58,8 @@ def select(rows, control):
         if not any(other != point and all(x >= y for x, y in zip(other, point)) for _, other in scored)
     ]
     reference = coordinates(control)
+    if min(reference) <= 0:
+        raise ValueError("Relative selection requires a positive control metric in each protocol")
 
     def balance(candidate):
         ratios = [value / anchor for value, anchor in zip(candidate[1], reference)]
@@ -145,6 +147,9 @@ def main():
         suffix = "control" if step == "control" else "step" + step
         output = folder / f"val_{label}_{suffix}.csv"
         target_step = step == args.through_step
+        # Step 1A's coordinates are fixed before evaluating the control, so both can run in parallel.
+        if args.export_grid and args.through_step == "1a" and step == "control":
+            continue
         if target_step and args.export_grid:
             export_grid(args.export_grid, args.dataset, label, suffix, grid)
             return
@@ -154,7 +159,7 @@ def main():
             for row in rows:
                 log = ROOT / row["log"]
                 expected_logs = ROOT / "ReChorus/log" / ("E5v2-" + suffix)
-                if log.resolve().parent != expected_logs or not log.is_file():
+                if log.resolve().parent != expected_logs.resolve() or not log.is_file():
                     raise ValueError(f"Restore the original validation log into {expected_logs}: {row['log']}")
             write_results(output, rows)
         if not (args.export_grid or args.import_tables) and index >= STEPS.index(args.from_step):

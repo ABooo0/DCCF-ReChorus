@@ -156,6 +156,20 @@ class DCCF(GeneralModel):
         self.diagnostic_batches = 0
 
     @torch.no_grad()
+    def intent_statistics(self, features, prototypes):
+        probs = self.route_intent(features, prototypes).double()
+        mean = probs.mean(0)
+        mean_entropy = -(mean * mean.clamp_min(1e-12).log()).sum()
+        node_entropy = -(probs * probs.clamp_min(1e-12).log()).sum(1).mean()
+        return {
+            "mean_prototype_norm": float(prototypes.norm(dim=0).mean()),
+            "mean_top_probability": float(probs.max(1).values.mean()),
+            "mean_assignment_entropy": float(node_entropy),
+            "effective_intents": float(mean_entropy.exp()),
+            "mutual_information": float(mean_entropy - node_entropy),
+        }
+
+    @torch.no_grad()
     def epoch_diagnostics(self):
         loss_keys = ("bpr_loss", "emb_loss", "cen_loss", "cl_loss")
         stats = dict(zip(loss_keys, (self.diagnostic_losses / self.diagnostic_batches).tolist()))
@@ -169,15 +183,7 @@ class DCCF(GeneralModel):
             ("user", nodes[nodes < self.user_num], self.user_embedding.weight, self.user_intent),
             ("item", nodes[nodes >= self.user_num] - self.user_num, self.item_embedding.weight, self.item_intent),
         ):
-            probs = self.route_intent(weight[ids], prototype).double()
-            mean = probs.mean(0)
-            mean_entropy = -(mean * mean.clamp_min(1e-12).log()).sum()
-            node_entropy = -(probs * probs.clamp_min(1e-12).log()).sum(1).mean()
-            stats[f"mean_prototype_norm_{side}"] = float(prototype.norm(dim=0).mean())
-            stats[f"mean_top_probability_{side}"] = float(probs.max(1).values.mean())
-            stats[f"mean_assignment_entropy_{side}"] = float(node_entropy)
-            stats[f"effective_intents_{side}"] = float(mean_entropy.exp())
-            stats[f"mutual_information_{side}"] = float(mean_entropy - node_entropy)
+            stats.update({f"{key}_{side}": value for key, value in self.intent_statistics(weight[ids], prototype).items()})
         return stats
 
     class Dataset(GeneralModel.Dataset):

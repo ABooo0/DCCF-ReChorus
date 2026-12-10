@@ -11,7 +11,7 @@ import re
 import sys
 from tempfile import NamedTemporaryFile
 
-from run_main import DCCF_PARAMS, ROOT, TIME_PARAMS, model_options, run_lock, run_training, safe_tag, validate_params
+from run_main import DCCF_PARAMS, ROOT, TIDCCF_PARAMS, model_options, run_lock, run_training, safe_tag, validate_params
 
 
 DATASETS = ("Grocery_and_Gourmet_Food", "ML_1MTOPK")
@@ -25,13 +25,15 @@ DEFAULT_GRID = {
     "n_intents": [128],
     "n_layers": [2],
 }
-DEFAULT_TIME = {
+DEFAULT_TIDCCF = {
     "time_mode": ["both"],
     "time_ref": ["user"],
     "time_window": [10.0],
     "beta": [0.2],
     "proto_reg": [0.01],
     "balance_reg": [0.01],
+    "intent_routing": ["cosine"],
+    "intent_temp": [0.2],
 }
 METRIC = "NDCG@10"
 
@@ -74,7 +76,7 @@ def dev_result(log):
 
 def add_grid_args(parser):
     aliases = {"ssl_reg": "--ssl", "n_intents": "--intents"}
-    for name, kind in {"lr": float, "batch_size": int, **DCCF_PARAMS, **TIME_PARAMS}.items():
+    for name, kind in {"lr": float, "batch_size": int, **DCCF_PARAMS, **TIDCCF_PARAMS}.items():
         flags = ["--" + name.replace("_", "-")]
         if name in aliases:
             flags.append(aliases[name])
@@ -98,17 +100,13 @@ def main():
     args = parser.parse_args()
     if args.epochs < 1 or args.threads < 1:
         parser.error("--epochs and --threads must be positive")
-    if args.model != "TIDCCF" and any(getattr(args, name) is not None for name in TIME_PARAMS):
-        parser.error("Time and intent regularization options require TIDCCF")
-    defaults = (DEFAULT_GRID | DEFAULT_TIME) if args.model == "TIDCCF" else DEFAULT_GRID
+    if args.model != "TIDCCF" and any(getattr(args, name) is not None for name in TIDCCF_PARAMS):
+        parser.error("Time and intent-routing parameters require TIDCCF")
+    defaults = (DEFAULT_GRID | DEFAULT_TIDCCF) if args.model == "TIDCCF" else DEFAULT_GRID
     grid = {name: list(dict.fromkeys(getattr(args, name) or values)) for name, values in defaults.items()}
     configs = [dict(zip(grid, values)) for values in product(*grid.values())]
     for config in configs:
         validate_params(config, parser)
-        if config.get("time_mode") not in (None, "none", "base", "aug", "both"):
-            parser.error("Invalid --time-mode")
-        if config.get("time_ref") not in (None, "user", "global"):
-            parser.error("Invalid --time-ref")
 
     metadata = {"dataset": args.dataset, "model": args.model, "seed": args.seed,
                 "epoch_limit": args.epochs, "diagnostics": args.diagnostics}

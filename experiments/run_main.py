@@ -27,7 +27,7 @@ ABLATIONS = {
     "no-gaa": ("DCCF", ["--use_gaa", "0"]),
     "no-iaa": ("DCCF", ["--use_iaa", "0"]),
     "no-cl": ("DCCF", ["--ssl_reg", "0"]),
-    "time-only": ("TIDCCF", ["--proto_reg", "0", "--balance_reg", "0"]),
+    "time-only": ("TIDCCF", ["--proto_reg", "0", "--balance_reg", "0", "--intent_routing", "dot"]),
     "intent-only": ("TIDCCF", ["--time_mode", "none"]),
 }
 
@@ -39,13 +39,15 @@ DCCF_PARAMS = {
     "n_intents": int,
     "n_layers": int,
 }
-TIME_PARAMS = {
+TIDCCF_PARAMS = {
     "time_mode": str,
     "time_ref": str,
     "time_window": float,
     "beta": float,
     "proto_reg": float,
     "balance_reg": float,
+    "intent_routing": str,
+    "intent_temp": float,
 }
 
 
@@ -60,16 +62,20 @@ def model_options(values):
 
 
 def validate_params(values, parser):
+    choices = {"time_mode": ("none", "base", "aug", "both"), "time_ref": ("user", "global"),
+               "intent_routing": ("dot", "cosine")}
     for name, value in values.items():
         flag = "--" + name.replace("_", "-")
         if isinstance(value, (int, float)) and not math.isfinite(value):
             parser.error(f"{flag} must be finite")
-        if name in ("lr", "temp", "n_intents", "n_layers", "batch_size", "time_window") and value <= 0:
+        if name in ("lr", "temp", "n_intents", "n_layers", "batch_size", "time_window", "intent_temp") and value <= 0:
             parser.error(f"{flag} must be positive")
         if name.endswith("_reg") and value < 0:
             parser.error(f"{flag} must be nonnegative")
         if name == "beta" and not 0 <= value <= 1:
             parser.error(f"{flag} must be in [0, 1]")
+        if name in choices and value not in choices[name]:
+            parser.error(f"{flag} must be one of {', '.join(choices[name])}")
 
 
 @contextmanager
@@ -134,11 +140,11 @@ def main():
     parser.add_argument("--tag", type=safe_tag, help="Use a separate v2 run directory")
     parser.add_argument("--epochs", type=int, help="Override the model's maximum epochs")
     parser.add_argument("--ablation", choices=ABLATIONS)
-    for name, kind in {"lr": float, "batch_size": int, **DCCF_PARAMS, **TIME_PARAMS}.items():
+    for name, kind in {"lr": float, "batch_size": int, **DCCF_PARAMS, **TIDCCF_PARAMS}.items():
         parser.add_argument("--" + name.replace("_", "-"), type=kind)
     args = parser.parse_args()
     values = {
-        name: getattr(args, name) for name in ("lr", "batch_size", *DCCF_PARAMS, *TIME_PARAMS)
+        name: getattr(args, name) for name in ("lr", "batch_size", *DCCF_PARAMS, *TIDCCF_PARAMS)
         if getattr(args, name) is not None
     }
     validate_params(values, parser)
@@ -148,10 +154,8 @@ def main():
         parser.error("Use --tag for v2 overrides")
     if set(values) & DCCF_PARAMS.keys() and set(args.models) - {"DCCF", "TIDCCF"}:
         parser.error("DCCF parameters require --models DCCF or TIDCCF")
-    if set(values) & TIME_PARAMS.keys() and set(args.models) != {"TIDCCF"}:
-        parser.error("Time and intent-regularization parameters require --models TIDCCF")
-    if args.time_mode not in (None, "none", "base", "aug", "both") or args.time_ref not in (None, "user", "global"):
-        parser.error("Invalid --time-mode or --time-ref")
+    if set(values) & TIDCCF_PARAMS.keys() and set(args.models) != {"TIDCCF"}:
+        parser.error("Time and intent-routing parameters require --models TIDCCF")
     study = "E1"
     overrides = []
     if args.ablation:
@@ -187,6 +191,8 @@ def main():
                            "--save_final_results", str(int(not args.smoke))]
                 if model != "POP":
                     command += ["--emb_size", "64", "--lr", "0.001"]
+                if model == "TIDCCF" and not args.tag:
+                    command += ["--intent_routing", "dot"]
                 if args.gpu is not None:
                     command += ["--gpu", args.gpu]
                 dev_only = bool(args.tag and args.smoke)

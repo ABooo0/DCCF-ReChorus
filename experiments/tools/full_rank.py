@@ -38,6 +38,8 @@ def load_run(log_path, device, *, dev_only=False):
     args.path = str(ROOT / "ReChorus/data")
     args.device = device
     args.dev_only = dev_only or params.get("dev_only", "").strip() == "True"
+    if model_name == "TIDCCF" and "intent_routing" not in params:
+        args.intent_routing = "dot"
     corpus = BaseReader(args)
     model = cls(args, corpus).to(device)
     if model_name != "POP":

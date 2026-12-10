@@ -18,6 +18,9 @@ __pycache__/
 ReChorus/log/
 ReChorus/model/
 ReChorus/data/MovieLens_1M/ml-1m/
+ReChorus/data/ML_1MTOPK/
+ReChorus/data/Grocery_noise*/
+ReChorus/*-run-console.tmp
 
 # IDE / OS
 .vscode/

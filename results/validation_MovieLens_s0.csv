@@ -1,0 +1,4 @@
+dataset,model,seed,epoch_limit,best_epoch,temp,ssl_reg,n_intents,dev_NDCG@10,dev_HR@10,log
+ML_1MTOPK,DCCF,0,3,3,1.0,0.001,128,0.3232,0.5678,ReChorus/log/E5/DCCF-ML_1MTOPK-s0-temp1-ssl0.001-K128-L10-epochs3.txt
+ML_1MTOPK,DCCF,0,3,3,1.0,0.01,128,0.3176,0.5577,ReChorus/log/E5/DCCF-ML_1MTOPK-s0-temp1-ssl0.01-K128-L10-epochs3.txt
+ML_1MTOPK,DCCF,0,3,2,1.0,0.1,128,0.2481,0.4361,ReChorus/log/E5/DCCF-ML_1MTOPK-s0-temp1-ssl0.1-K128-L10-epochs3.txt

@@ -1,0 +1,2 @@
+dataset,stage,metric,pairs,delta_seed0,delta_seed1,delta_seed2,mean_delta,t,df,p_two_sided
+Grocery_and_Gourmet_Food,E1-temp1-ssl0.001,sampled_test_NDCG@10,3,-0.00080933,-0.00157428,-0.00227781,-0.00155381,-3.664317,2,0.06706968

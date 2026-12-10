@@ -1,5 +1,7 @@
 # DCCF-ReChorus
 
+接手实验请从 [交接说明](HANDOFF.md) 开始。
+
 机器学习理论课期末大作业：基于 **[ReChorus](https://github.com/THUwangcy/ReChorus)** 框架复现图对比协同过滤算法 **DCCF**（SIGIR 2023），与同类别基线（BPRMF、LightGCN、BUIR、DirectAU）在多数据集上对比分析，并提出改进模型 **TIDCCF**（时间先验引导增强 + 意图原型解纠缠正则）。
 
 - **参考论文**：Xubin Ren et al., *Disentangled Contrastive Collaborative Filtering*, SIGIR 2023.
@@ -15,7 +17,7 @@
 | `docs/01-作业要求/` | [大作业要求.md](docs/01-作业要求/大作业要求.md) | 课程要求整理、本组选题与提交自查清单 |
 | `docs/02-方案设计/` | [DCCF复现与创新方案.md](docs/02-方案设计/DCCF复现与创新方案.md) | 整体架构、ReChorus 移植方案、对比实验设计、TIDCCF 创新点、超算策略与分工 |
 | `docs/03-论文与框架解读/` | [DCCF与ReChorus要点.md](docs/03-论文与框架解读/DCCF与ReChorus要点.md) | DCCF 核心公式/代码分析与 ReChorus 框架机制、数据集统计笔记 |
-| `docs/04-实验记录/` | [README.md](docs/04-实验记录/README.md) | E1–E9 实验记录索引（待实验启动后陆续补充） |
+| `docs/04-实验记录/` | [README.md](docs/04-实验记录/README.md) | 本地运行结果、数据检查与 E1–E9 实验记录索引 |
 | `docs/05-报告/` | [README.md](docs/05-报告/README.md) | 期末报告提纲与草稿目录（待后期补充） |
 
 ---
@@ -31,9 +33,9 @@ DCCF-ReChorus/
 │  ├─ 03-论文与框架解读/       # DCCF 论文/代码与 ReChorus 机制笔记
 │  ├─ 04-实验记录/             # E1–E9 各项实验记录
 │  └─ 05-报告/                 # 报告提纲与文稿
-├─ ReChorus/                   # （待引入）框架代码与新增模型 DCCF / TIDCCF
-├─ experiments/                # （待编写）批量运行脚本、评测与可视化工具、单元测试
-└─ results/                    # （待生成）汇总表格与图表
+├─ ReChorus/                   # 框架、数据准备脚本、DCCF 与 TIDCCF
+├─ experiments/                # 训练入口、指标汇总、分组评测、算子测试
+└─ results/                    # 已完成的实验与候选集检查结果
 ```
 
 ---
@@ -43,7 +45,39 @@ DCCF-ReChorus/
 - [x] 阅读作业要求、调研 ReChorus 与 DCCF 官方源码
 - [x] 完成复现、对比与创新方案设计（含 TIDCCF 创新点）
 - [x] 建立个人 GitHub 仓库并分类归档文档
-- [ ] 配置本地 / 超算环境，跑通 ReChorus 基线
-- [ ] 移植纯 PyTorch 版 DCCF 并完成算子等价单测
-- [ ] 实现 TIDCCF 并完成对比、消融、敏感性与诊断实验
-- [ ] 整理实验图表、撰写报告并公开仓库
+- [x] 本机运行 ReChorus 基线，生成 ML_1MTOPK
+- [x] 移植纯 PyTorch 版 DCCF，完成前向、梯度、对比损失与缓存测试
+- [x] 实现 TIDCCF 的训练边时间先验、原型均匀性与分配均衡
+- [x] 完成两个数据集七模型的[多种子主对比](docs/04-实验记录/E1-主对比.md)，38 份正式结果均完成采样与全量评测
+- [x] 完成两个数据集种子 0 的 DCCF 通道消融和三个种子的 TIDCCF 模块消融，均有采样和全量排序
+- [x] 完成 Grocery 的敏感性和噪声实验，以及两个数据集的分组、效率和原型诊断
+- [x] 完成期末报告正文与结果图表，报告随本地提交包交付
+
+## 运行与复核
+
+本地引入的上游框架为 [ReChorus c164ec4](https://github.com/THUwangcy/ReChorus/tree/c164ec4303cc20ddcfbd1b57de366a481811d1e5)。上游许可证保存在 `ReChorus/LICENSE`。LightGCN 的归一化稀疏邻接矩阵随模型移动到训练设备。
+
+在仓库根目录执行以下命令。MovieLens 使用 GroupLens 发布的 [ml-1m.zip](https://files.grouplens.org/datasets/movielens/ml-1m.zip)，下载到当前目录或传入实际路径。
+
+Python 3.10 的本机 CUDA 环境依赖如下。独立 CPU 环境运行的结果在汇总表中标为 `cpu`。
+
+```powershell
+python -m pip install torch==2.5.1 --index-url https://download.pytorch.org/whl/cu124
+python -m pip install numpy==1.23.5 pandas==1.5.3 scipy==1.10.1 scikit-learn==1.3.2 pyyaml tqdm
+```
+
+```powershell
+python ReChorus/data/MovieLens_1M/prepare_ml1m_topk.py ml-1m.zip
+python experiments/tests/test_dccf_ops.py -v
+python experiments/run_main.py --datasets Grocery_and_Gourmet_Food --models DCCF TIDCCF --smoke
+python experiments/run_main.py --datasets Grocery_and_Gourmet_Food ML_1MTOPK --models POP BPRMF LightGCN BUIR DirectAU --seeds 0 1 2
+python experiments/run_main.py --datasets Grocery_and_Gourmet_Food ML_1MTOPK --models DCCF TIDCCF --temp 1 --ssl-reg 0.001 --seeds 0 1 2
+python experiments/tools/collect_results.py
+python experiments/tools/summarize_main.py
+```
+
+例如，`--models DCCF --ablation no-cl` 会关闭对比损失。`--models TIDCCF --ablation time-only` 或 `intent-only` 运行单个创新模块。传入 `--smoke` 可在一个完整训练轮次内验证配置。每个配置使用独立的日志和模型目录。
+
+在 Grocery 上调节对比损失时，`python experiments/tune_dccf.py --dataset Grocery_and_Gourmet_Food --epochs 8` 只评估验证集。固定选定的参数后，用 `run_main.py` 的 `--temp 1 --ssl-reg 0.001` 重训并测试。相应结果和原始参数的结果保存在不同目录。
+
+运行记录见 [实验索引](docs/04-实验记录/README.md)。`results/local_runs.csv` 收录完整日志中的最终 dev/test 指标。`smoke` 为一轮流程验证，`E1` 为按验证集 NDCG@10 选轮的主对比。已归档的原生日志可从 `results/native_logs.zip` 恢复。新训练的日志、推荐列表和模型权重分别写入 `ReChorus/log/` 和 `ReChorus/model/`。

@@ -1,6 +1,6 @@
 # 报告
 
-本目录保留期末报告提纲。填写小组信息的 Word 正式稿和代码一起存放在本地提交 ZIP 中。
+本目录保留期末报告提纲与 v2 方法部分。方法文稿中的六处公式由配套脚本生成可编辑的 Word 公式。填写小组信息的 Word 正式稿和代码一起存放在本地提交 ZIP 中。 [v2 方法文稿](v2_methods.zh.txt) · [公式脚本](report_equations.py) · [候选模型结构图](../../results/v2/figures/tidccf_architecture.png)
 
 建议提纲（3000–5000 字，图 ≤ 10 张）：
 

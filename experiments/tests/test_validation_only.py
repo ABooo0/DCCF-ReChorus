@@ -10,12 +10,28 @@ from unittest.mock import patch
 import torch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import full_rank
 from diagnose_training import records
 from intent_analysis import analyze
+from tune_dccf import dev_result
 
 
 class TestValidationOnly(unittest.TestCase):
+    def test_parser_requires_an_exact_completed_train_dev_trace(self):
+        trace = ("INFO:root:Data splits: train,dev\nBest Iter(dev)= 1\n"
+                 "Dev After Training: (NDCG@10:0.4000)\n----- END: fixture -----\n")
+        with TemporaryDirectory() as folder:
+            log = Path(folder) / "run.txt"
+            log.write_text(trace, encoding="utf-8")
+            self.assertEqual(dev_result(log), (1, {"NDCG@10": "0.4000"}))
+            for invalid in (trace.replace("train,dev", "train,dev,test"),
+                            "Test Before Training: (NDCG@10:0.4000)\n" + trace,
+                            trace.split("----- END:")[0]):
+                log.write_text(invalid, encoding="utf-8")
+                with self.assertRaisesRegex(ValueError, "validation-only"):
+                    dev_result(log)
+
     def test_train_and_catalogue_eval_without_test_split(self):
         src = Path(__file__).resolve().parents[2] / "ReChorus/src"
         with TemporaryDirectory() as path:

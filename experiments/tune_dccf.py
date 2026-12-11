@@ -64,7 +64,10 @@ def write_results(path, rows):
 
 def dev_result(log):
     text = log.read_text(encoding="utf-8")
-    if "Data splits: train,dev" not in text or "Test After Training:" in text:
+    splits = re.findall(r"^.*Data splits: ([^\r\n]+)$", text, re.MULTILINE)
+    lines = text.rstrip().splitlines()
+    if (splits != ["train,dev"] or re.search(r"Test\s+(Before|After) Training:", text) or
+            not lines or " END: " not in lines[-1]):
         raise ValueError(f"{log} does not have a validation-only trace")
     final = re.search(r"Dev\s+After Training: \(([^)]+)\)", text)
     best = re.search(r"Best Iter\(dev\)=\s*(\d+)", text)

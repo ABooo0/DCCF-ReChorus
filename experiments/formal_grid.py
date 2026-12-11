@@ -85,7 +85,7 @@ def main_row(dataset, model, seed, tag, *, params=None, epochs=None, flags=()):
     return row
 
 
-def sensitivity_rows(dataset, label, tag, frozen):
+def sensitivity_design(frozen):
     final = frozen["parameters"]["TIDCCF"]
     center = {**final}
     if not frozen["retained_modules"]["m1"]:
@@ -95,13 +95,22 @@ def sensitivity_rows(dataset, label, tag, frozen):
     ranges = {"n_intents": (16, 32, 64, 128), "intent_temp": (0.1, 0.2, 0.5),
               "time_window": WINDOWS[center["time_ref"]], "beta": (0.2, 0.5, 0.8),
               "ssl_reg": (0.0, 5e-4, 2e-3, 1e-2, 5e-2)}
+    return center, ranges
+
+
+def sensitivity_cases(center, ranges):
     cases = {signature(center): center}
     for key, values in ranges.items():
         for value in map(type(center[key]), values):
             case = {**center, key: value}
             cases.setdefault(signature(case), case)
+    return cases.values()
+
+
+def sensitivity_rows(dataset, label, tag, frozen):
+    center, ranges = sensitivity_design(frozen)
     stage = f"E5v2-sensitivity-{tag}"
-    for index, case in enumerate(cases.values(), 1):
+    for index, case in enumerate(sensitivity_cases(center, ranges), 1):
         output = f"results/v2/val_{label}_sensitivity_{tag}_{index:03}.csv"
         row = ["tune", "--dataset", dataset, "--model", "TIDCCF", "--seed", "0", "--epochs",
                str(frozen["epochs"]), "--stage-dir", stage, "--output", output, "--eval-full-dev", "--diagnostics"]

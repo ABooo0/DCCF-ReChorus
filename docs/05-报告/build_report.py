@@ -206,7 +206,10 @@ def assemble(template, output, binding_path, draft):
         run.text = ""
     doc.core_properties.title = title
     if draft:
-        doc.add_paragraph("审阅稿，待补 E5 与 E7 的最终分析。", "Course Note")
+        pending = [study for study, figure in (("E5", "@sensitivity"), ("E7", "@noise"))
+                   if not (RESULTS / "figures" / f"{FIGURES[figure][0]}.png").is_file()]
+        note = f"审阅稿，待补 {' 与 '.join(pending)} 的最终分析。" if pending else "审阅稿。"
+        doc.add_paragraph(note, "Course Note")
 
     bindings = []
     for line in content_lines(SOURCE / "v2_report.zh.txt"):

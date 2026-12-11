@@ -82,3 +82,19 @@ python experiments/tools/summarize_main.py
 在 Grocery 上调节对比损失时，`python experiments/tune_dccf.py --dataset Grocery_and_Gourmet_Food --epochs 8` 只评估验证集。固定选定的参数后，用 `run_main.py` 的 `--temp 1 --ssl-reg 0.001` 重训并测试。相应结果和原始参数的结果保存在不同目录。
 
 运行记录见 [实验索引](docs/04-实验记录/README.md)。`results/local_runs.csv` 收录完整日志中的最终 dev/test 指标。`smoke` 为一轮流程验证，`E1` 为按验证集 NDCG@10 选轮的主对比。已归档的原生日志可从 `results/native_logs.zip` 恢复。新训练的日志、推荐列表和模型权重分别写入 `ReChorus/log/` 和 `ReChorus/model/`。
+
+### v2 实验与提交复核
+
+两套数据分别在验证集上确定基座和时间先验后冻结配置。正式主对比对训练模型使用种子 0–4，通道消融使用种子 0–2。`results/v2` 保存冻结参数、两种评测协议的结果、原生训练日志与报告表格数字来源。验收会在空目录解包，重跑算子和验证隔离测试、检查各实验的配置与种子，并复算结果汇总。 [v2 执行记录](docs/04-实验记录/v2-执行记录.md) · [冻结参数](results/v2/frozen_frozen-v2.json)
+
+```powershell
+python experiments/tools/audit_submission.py '期末作业-小组编号(41)-吴腾岳-武正阳.zip' --tag frozen-v2
+```
+
+从源码重跑时，先按上方说明准备 MovieLens，再使用冻结标签导出相应作业表。`--study` 可取 `E1`、`E2`、`E3`、`E4`、`E5` 或 `E7`。运行 E7 前，执行 `python experiments/tools/make_noisy_dataset.py --seed 0` 生成三档训练噪声。
+
+```powershell
+python experiments/formal_grid.py --tag frozen-v2 --study E1 --output e1-grid.tsv
+```
+
+在 Slurm 环境下，使用 `experiments/hpc/submit_array.sbatch` 逐行训练和评测，并用 `experiments/hpc/restore_grid.py` 取回相应产物。采样与全量评测共享同一权重，E2 的额外选轮对照采用全量验证。 [集群提交说明](docs/04-实验记录/v2-执行记录.md#slurm-命令)

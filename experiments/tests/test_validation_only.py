@@ -1,5 +1,6 @@
 """Verify tuning and catalogue evaluation run with no test file or test cache."""
 
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -15,6 +16,10 @@ import full_rank
 from diagnose_training import records
 from intent_analysis import analyze
 from tune_dccf import dev_result
+
+
+UTF8_CAPTURE = {"capture_output": True, "encoding": "utf-8",
+                "env": {**os.environ, "PYTHONIOENCODING": "utf-8"}}
 
 
 class TestValidationOnly(unittest.TestCase):
@@ -53,7 +58,7 @@ class TestValidationOnly(unittest.TestCase):
                  "--gpu", "", "--epoch", "1", "--batch_size", "2", "--emb_size", "4",
                  "--n_intents", "2", "--num_workers", "0", "--main_metric", "NDCG@10",
                  "--dev_only", "--diagnostics", "--save_final_results", "0"],
-                cwd=src, capture_output=True, text=True,
+                cwd=src, **UTF8_CAPTURE,
             )
             self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
             self.assertTrue((dataset / "BaseReader-dev-only.pkl").is_file())
@@ -91,7 +96,7 @@ class TestValidationOnly(unittest.TestCase):
                      "--batch_size", "2", "--emb_size", "4", "--n_intents", "2", "--num_workers", "0",
                      "--main_metric", "NDCG@10", "--dev_selection", "full", "--test_final_only",
                      "--save_final_results", "0"],
-                    cwd=src, capture_output=True, text=True,
+                    cwd=src, **UTF8_CAPTURE,
                 )
 
             missing_test = train("missing-test")

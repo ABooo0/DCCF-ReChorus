@@ -1,0 +1,3 @@
+dataset,model,run,device,threads,rows,batches,batch_size,repeats,cached_median_s,uncached_median_s,speedup,split
+Grocery_and_Gourmet_Food,DCCF,DCCF-Grocery_and_Gourmet_Food-s0-922034163d295cac,cpu,2,14681,58,256,3,0.2603,10.6834,41.042,dev
+Grocery_and_Gourmet_Food,TIDCCF,TIDCCF-Grocery_and_Gourmet_Food-s0-fb040a6415673007,cpu,2,14681,58,256,3,0.2561,10.7012,41.785,dev

@@ -13,12 +13,17 @@ from run_main import MODELS, ROOT, model_options, run_training, safe_tag
 from tune_dccf import write_results
 
 
-def frozen_parameters(folder, label):
-    base = json.loads((folder / f"base_candidate_{label}.json").read_text(encoding="utf-8"))
-    upgraded = json.loads((folder / f"tidccf_candidate_{label}.json").read_text(encoding="utf-8"))
-    if not upgraded["parameters"] or not upgraded["both_above_tidccf_v1"]:
-        raise ValueError(f"Finish the TIDCCF validation gate for {label} before the formal benchmark")
-    return {"LightGCN": {}, "DCCF": base["parameters"], "TIDCCF": upgraded["parameters"]}
+BENCHMARK_MODELS = ("LightGCN", "DCCF", "TIDCCF")
+
+
+def frozen_parameters(folder, label, model):
+    if model == "LightGCN":
+        return {}
+    prefix = "base" if model == "DCCF" else "tidccf"
+    candidate = json.loads((folder / f"{prefix}_candidate_{label}.json").read_text(encoding="utf-8"))
+    if not candidate["parameters"] or (model == "TIDCCF" and not candidate["both_above_tidccf_v1"]):
+        raise ValueError(f"Finish the {model} validation gate for {label} before the benchmark")
+    return candidate["parameters"]
 
 
 def measurement(log, dataset, model, batch_size, epochs):
@@ -38,6 +43,7 @@ def measurement(log, dataset, model, batch_size, epochs):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--datasets", nargs="+", choices=DATASET_LABELS, required=True)
+    parser.add_argument("--models", nargs="+", choices=BENCHMARK_MODELS, default=BENCHMARK_MODELS)
     parser.add_argument("--tag", required=True, type=safe_tag)
     parser.add_argument("--gpu", default=os.environ.get("CUDA_VISIBLE_DEVICES", "0"))
     parser.add_argument("--epochs", type=int, default=6)
@@ -47,6 +53,9 @@ def main():
     args = parser.parse_args()
     if args.epochs < 2 or min(args.threads, args.batch_size) < 1 or not args.gpu.isdigit():
         parser.error("Provide one CUDA index, at least two epochs, and positive thread and batch sizes")
+    models = tuple(dict.fromkeys(args.models))
+    if len(models) != len(BENCHMARK_MODELS) and args.output is None:
+        parser.error("Provide --output for a partial benchmark")
 
     os.environ["CUDA_VISIBLE_DEVICES"] = args.gpu
     import torch
@@ -55,7 +64,8 @@ def main():
         parser.error("The formal training benchmark requires CUDA")
     env = {**os.environ, "OMP_NUM_THREADS": str(args.threads), "MKL_NUM_THREADS": str(args.threads)}
     folder = ROOT / "results/v2"
-    parameters = {dataset: frozen_parameters(folder, DATASET_LABELS[dataset]) for dataset in args.datasets}
+    parameters = {dataset: {model: frozen_parameters(folder, DATASET_LABELS[dataset], model) for model in models}
+                  for dataset in args.datasets}
     stage = f"E8v2-{args.tag}"
     rows = []
     for dataset, configurations in parameters.items():

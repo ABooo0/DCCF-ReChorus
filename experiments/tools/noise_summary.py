@@ -3,7 +3,9 @@
 import argparse
 import csv
 import json
+from pathlib import Path
 
+from compare_protocols import full_catalog_tests
 from summarize_main import ROOT, read_csv, select_runs, summary_arguments
 
 
@@ -23,6 +25,21 @@ def check_time_mode(baseline, noisy):
     return time_mode
 
 
+def full_catalog_comparison(full, baseline, noisy):
+    keys = [(row["stage"], Path(row["log"]).stem) for row in (baseline, noisy)]
+    clean_row, noisy_row = (full[key] for key in keys)
+    clean, altered = (float(row["NDCG@10"]) for row in (clean_row, noisy_row))
+    if clean_row["rows"] != noisy_row["rows"] or not 0 < clean <= 1 or not 0 <= altered <= 1:
+        raise ValueError(f"Expected valid full-catalogue metrics on the same test cohort: {keys}")
+    return {
+        "clean_full_NDCG@10": clean_row["NDCG@10"],
+        "noisy_full_NDCG@10": noisy_row["NDCG@10"],
+        "relative_full_drop_percent": f"{100 * (clean - altered) / clean:.3f}",
+        "clean_full_HR@10": clean_row["HR@10"],
+        "noisy_full_HR@10": noisy_row["HR@10"],
+    }
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     summary_arguments(parser)
@@ -33,6 +50,7 @@ def main():
         parser.error("--version v2 requires distinct aug and both --time-tags")
     time_stages = {f"E7v2-{tag}": mode for tag, mode in zip(args.time_tags or (), ("aug", "both"))}
     folder, clean = select_runs(parser, args)
+    full = full_catalog_tests(folder.parent) | full_catalog_tests(folder) if args.version == "v2" else {}
     runs = read_csv(folder / "local_runs.csv")
     clean_lookup = {(row["stage"], row["model"], int(row["seed"])): row for row in runs
                     if row["dataset"] == "Grocery_and_Gourmet_Food" and row["split"] == "test"}
@@ -61,6 +79,7 @@ def main():
                "device": run["device"], "stage": run["stage"]}
         if args.version == "v2":
             row.update(time_mode=time_mode, clean_stage=baseline["stage"])
+            row.update(full_catalog_comparison(full, baseline, run))
         rows.append(row)
     if not rows:
         raise SystemExit("No completed noisy-data runs with a matched clean baseline")

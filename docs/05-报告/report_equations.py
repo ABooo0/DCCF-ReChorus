@@ -78,10 +78,12 @@ def edge_weights():
 
 
 def contrast():
-    positive = function("exp", ratio((sub("z", "ii"),), ("τ",)))
-    all_candidates = total("j∈B", function("exp", ratio((sub("z", "ij"),), ("τ",))))
-    return (sub("ℒ", "CL"), "=−", ratio(("1",), ("|B|",)),
-            total("i∈B", function("log", ratio((positive,), (all_candidates,)))))
+    positive = function("exp", exponent(sub("z", "aa"), "s,ℓ,v"), "/τ")
+    negative = function("exp", exponent(sub("z", "ab"), "s,ℓ,v"), "/τ")
+    denominator = total(sub("b∈B", "s"), negative)
+    sample_mean = (ratio(("1",), ("|", sub("B", "s"), "|")),
+                   total(sub("a∈B", "s"), function("log", ratio((positive,), (denominator,)))))
+    return (sub("ℒ", "CL"), "=−", total("s∈{u,i}", total("ℓ", total(sub("v∈V", "ℓ"), *sample_mean))))
 
 
 def temporal_prior():

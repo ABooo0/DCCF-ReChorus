@@ -81,7 +81,7 @@ def audit_numbers(word_tables, bindings, results_dir):
     return len(audited)
 
 
-def inspect_structure(document, links):
+def inspect_structure(document, links, *, final=False):
     paragraphs = document.findall("./w:body/w:p", NS)
     body = "\n".join(text(paragraph) for paragraph in paragraphs)
     count = len(WORD.findall(body))
@@ -89,6 +89,8 @@ def inspect_structure(document, links):
     equations = len(document.findall(".//m:oMath", NS))
     if not 3000 <= count <= 5000 or images > 10 or not 5 <= equations <= 6:
         raise ValueError(f"Report requirements failed: {count} text units, {images} images, {equations} Word equations")
+    if final and (images != 6 or "审阅稿" in body or "待正式实验完成后纳入" in body):
+        raise ValueError("The archived report must include all six figures and the finished analysis")
     linked_ids = {rel.get("Id") for rel in links if rel.get("Target") == REPOSITORY
                   and rel.get("Type", "").endswith("/hyperlink")}
     bound = any(link.get(f"{{{NS['r']}}}id") in linked_ids and REPOSITORY in text(link)
@@ -105,13 +107,14 @@ def main():
     parser.add_argument("report", type=Path)
     parser.add_argument("bindings", type=Path, help="JSON array of one-based Word cells with CSV sources")
     parser.add_argument("--results-dir", required=True, type=Path)
+    parser.add_argument("--final", action="store_true", help="Require the six-figure final report")
     args = parser.parse_args()
     bindings = json.loads(args.bindings.read_text(encoding="utf-8"))
     with ZipFile(args.report) as report:
         document = ET.fromstring(report.read("word/document.xml"))
         links = ET.fromstring(report.read("word/_rels/document.xml.rels"))
     verified = audit_numbers(tables(document), bindings, args.results_dir)
-    count, images, equations = inspect_structure(document, links)
+    count, images, equations = inspect_structure(document, links, final=args.final)
     print(f"Verified {verified} numeric cells, {count} text units, {images} images and {equations} equations")
 
 

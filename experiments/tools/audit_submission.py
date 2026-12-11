@@ -68,7 +68,7 @@ def verify(repo, report, tag, seed_count, benchmark_tag):
         subprocess.run([sys.executable, *args], cwd=repo, check=True)
 
     report_audit = "experiments/tools/audit_course_report.py"
-    python(report_audit, str(report), str(V2 / "report_cells.json"), "--results-dir", str(V2))
+    python(report_audit, str(report), str(V2 / "report_cells.json"), "--results-dir", str(V2), "--final")
     restore_logs(repo)
     python("-m", "unittest", "discover", "-s", "experiments/tests")
     python("experiments/audit_formal.py", "--tag", tag, "--seed-count", str(seed_count))
@@ -83,6 +83,8 @@ def verify(repo, report, tag, seed_count, benchmark_tag):
         "checkpoint_selection.csv": (tools + "compare_protocols.py", *summary_flag, "--selection-comparison"),
         "ablation_summary.csv": (tools + "summarize_ablations.py", *summary_flag),
         "sensitivity_summary.csv": ("experiments/summarize_sensitivity.py", "--tag", tag),
+        "activity_popularity_gains.csv": (tools + "group_comparison.py", *summary_flag, "--seed-count",
+                                          str(seed_count), "--from-archived-groups"),
         "noise_robustness.csv": (tools + "noise_summary.py", *summary_flag, "--time-tags", f"{tag}-aug", f"{tag}-both"),
     }
     for filename, (program, *flags) in recipes.items():

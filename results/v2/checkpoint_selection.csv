@@ -1,0 +1,5 @@
+dataset,model,seed,sampled_dev_best_epoch,sampled_dev_sampled_test_NDCG@10,sampled_dev_full_test_NDCG@10,full_dev_best_epoch,full_dev_sampled_test_NDCG@10,full_dev_full_test_NDCG@10
+Grocery_and_Gourmet_Food,DCCF,0,47,0.3135,0.02365688,21,0.3059,0.02316819
+Grocery_and_Gourmet_Food,TIDCCF,0,46,0.3136,0.02417318,79,0.3143,0.02517496
+ML_1MTOPK,DCCF,0,13,0.2959,0.03278341,9,0.2956,0.03434300
+ML_1MTOPK,TIDCCF,0,13,0.2962,0.03303077,9,0.2945,0.03409435

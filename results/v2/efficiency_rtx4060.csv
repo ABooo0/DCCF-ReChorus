@@ -4,3 +4,4 @@ Grocery_and_Gourmet_Food,DCCF,NVIDIA GeForce RTX 4060 Laptop GPU (CUDA runtime 1
 Grocery_and_Gourmet_Food,TIDCCF,NVIDIA GeForce RTX 4060 Laptop GPU (CUDA runtime 12.6),"Python 3.14.2, PyTorch 2.10.0+cu126, pandas 2.3.3, NumPy 2.4.1",2048,6,5.7,3.7,1016.0,ReChorus/log/E8v2-rtx4060/TIDCCF-Grocery_and_Gourmet_Food-s0.txt
 ML_1MTOPK,LightGCN,NVIDIA GeForce RTX 4060 Laptop GPU (CUDA runtime 12.6),"Python 3.14.2, PyTorch 2.10.0+cu126, pandas 2.3.3, NumPy 2.4.1",2048,6,8.1,6.1,115.5,ReChorus/log/E8v2-rtx4060/LightGCN-ML_1MTOPK-s0.txt
 ML_1MTOPK,DCCF,NVIDIA GeForce RTX 4060 Laptop GPU (CUDA runtime 12.6),"Python 3.14.2, PyTorch 2.10.0+cu126, pandas 2.3.3, NumPy 2.4.1",2048,6,51.3,47.3,4070.4,ReChorus/log/E8v2-rtx4060/DCCF-ML_1MTOPK-s0.txt
+ML_1MTOPK,TIDCCF,NVIDIA GeForce RTX 4060 Laptop GPU (CUDA runtime 12.6),"Python 3.14.2, PyTorch 2.10.0+cu126, pandas 2.3.3, NumPy 2.4.1",2048,6,62.5,56.3,4074.5,ReChorus/log/E8v2-rtx4060/TIDCCF-ML_1MTOPK-s0.txt

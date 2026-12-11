@@ -22,6 +22,8 @@ def main():
     for (dataset, model), runs in main_runs.items():
         if model in ("DCCF", "TIDCCF"):
             groups[dataset, model, "main"].extend(runs.values())
+        if v2 and model == "DCCF":
+            groups[dataset, model, "main-e3-seeds"].extend(runs[seed] for seed in (0, 1, 2))
     for row in read_csv(folder / "local_runs.csv"):
         if (row["split"] == "test" and row["stage"].startswith(prefixes) and
                 (not v2 or row["stage"].endswith("-" + args.tag))):

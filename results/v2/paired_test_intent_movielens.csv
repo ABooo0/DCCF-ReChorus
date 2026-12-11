@@ -1,0 +1,3 @@
+dataset,baseline_stage,baseline_model,variant_stage,variant_model,metric,pairs,delta_seed0,delta_seed1,delta_seed2,delta_seed3,delta_seed4,mean_delta,t,df,p_two_sided
+ML_1MTOPK,E4v2-matched-capacity-frozen-v2,DCCF,E4v2-intent-only-frozen-v2,TIDCCF,sampled_test_NDCG@10,5,0.00115739,-0.00378824,-0.00422907,0.00373663,-0.00503436,-0.00163153,-0.945333,4,0.39801658
+ML_1MTOPK,E4v2-matched-capacity-frozen-v2,DCCF,E4v2-intent-only-frozen-v2,TIDCCF,full_test_NDCG@10,5,-0.00076656,0.00028552,-0.00049522,-0.00023540,0.00115506,-0.00001132,-0.033357,4,0.97498817

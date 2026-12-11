@@ -84,6 +84,7 @@ def plot(source, output):
     colorbar.set_label("Paired mean change in test NDCG@10 (percentage points)", labelpad=4)
     colorbar.outline.set_visible(False)
     colorbar.ax.tick_params(length=2)
+    figure.supylabel("Training interactions per user", x=0.017, fontsize=8)
     save(figure, output)
     plt.close(figure)
 

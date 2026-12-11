@@ -1,0 +1,5 @@
+dataset,baseline_stage,baseline_model,variant_stage,variant_model,metric,pairs,delta_seed0,delta_seed1,delta_seed2,delta_seed3,delta_seed4,mean_delta,t,df,p_two_sided
+Grocery_and_Gourmet_Food,E1v2-frozen-v2,DCCF,E1v2-frozen-v2,TIDCCF,sampled_test_NDCG@10,5,0.00004727,0.00400794,0.00467032,0.00136695,0.00360783,0.00274006,3.140692,4,0.03482453
+Grocery_and_Gourmet_Food,E1v2-frozen-v2,DCCF,E1v2-frozen-v2,TIDCCF,full_test_NDCG@10,5,0.00051630,0.00178609,0.00044821,0.00026227,0.00132064,0.00086670,2.960089,4,0.04155077
+ML_1MTOPK,E1v2-frozen-v2,DCCF,E1v2-frozen-v2,TIDCCF,sampled_test_NDCG@10,5,0.00024531,0.00050655,-0.00042539,-0.00073474,-0.00007606,-0.00009687,-0.433971,4,0.68669094
+ML_1MTOPK,E1v2-frozen-v2,DCCF,E1v2-frozen-v2,TIDCCF,full_test_NDCG@10,5,0.00024736,0.00491537,-0.00031803,0.00015307,0.00005694,0.00101094,1.030719,4,0.36091409

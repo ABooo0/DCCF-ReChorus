@@ -1,0 +1,180 @@
+{
+  "Grocery_and_Gourmet_Food": {
+    "parameters": {
+      "DCCF": {
+        "lr": 0.0003,
+        "batch_size": 2048,
+        "temp": 1.0,
+        "ssl_reg": 0.001,
+        "emb_reg": 0.0005,
+        "cen_reg": 0.0001,
+        "n_intents": 32,
+        "n_layers": 2
+      },
+      "TIDCCF": {
+        "lr": 0.0003,
+        "batch_size": 2048,
+        "temp": 1.0,
+        "ssl_reg": 0.001,
+        "emb_reg": 0.0005,
+        "cen_reg": 0.0001,
+        "n_intents": 32,
+        "n_layers": 2,
+        "time_mode": "base",
+        "time_ref": "global",
+        "time_window": 365.0,
+        "beta": 0.2,
+        "intent_routing": "dot",
+        "intent_temp": 0.2,
+        "proto_reg": 0.0,
+        "balance_reg": 0.0
+      }
+    },
+    "epochs": 80,
+    "validation_logs": {
+      "DCCF": "ReChorus/log/E5v2-step1b/DCCF-Grocery_and_Gourmet_Food-s0-922034163d295cac.txt",
+      "TIDCCF": "ReChorus/log/E5v2-p2-m2-strength/TIDCCF-Grocery_and_Gourmet_Food-s0-fb040a6415673007.txt",
+      "intent_only": "ReChorus/log/E5v2-p2-m1-balance/TIDCCF-Grocery_and_Gourmet_Food-s0-67405d19ed97d82f.txt",
+      "time_prior": "ReChorus/log/E5v2-p2-m2-strength/TIDCCF-Grocery_and_Gourmet_Food-s0-fb040a6415673007.txt"
+    },
+    "retained_modules": {
+      "m1": false,
+      "m2": true
+    },
+    "intent_only": {
+      "lr": 0.0003,
+      "batch_size": 2048,
+      "temp": 1.0,
+      "ssl_reg": 0.001,
+      "emb_reg": 0.0005,
+      "cen_reg": 0.0001,
+      "n_intents": 32,
+      "n_layers": 2,
+      "time_mode": "none",
+      "time_ref": "user",
+      "time_window": 10.0,
+      "beta": 0.2,
+      "intent_routing": "cosine",
+      "intent_temp": 0.5,
+      "proto_reg": 0.05,
+      "balance_reg": 0.05
+    },
+    "time_only": {
+      "lr": 0.0003,
+      "batch_size": 2048,
+      "temp": 1.0,
+      "ssl_reg": 0.001,
+      "emb_reg": 0.0005,
+      "cen_reg": 0.0001,
+      "n_intents": 32,
+      "n_layers": 2,
+      "time_mode": "base",
+      "time_ref": "global",
+      "time_window": 365.0,
+      "beta": 0.2,
+      "intent_routing": "dot",
+      "intent_temp": 0.2,
+      "proto_reg": 0.0,
+      "balance_reg": 0.0
+    },
+    "matched_capacity": {
+      "lr": 0.0003,
+      "batch_size": 2048,
+      "temp": 1.0,
+      "ssl_reg": 0.001,
+      "emb_reg": 0.0005,
+      "cen_reg": 0.0001,
+      "n_intents": 32,
+      "n_layers": 2
+    }
+  },
+  "ML_1MTOPK": {
+    "parameters": {
+      "DCCF": {
+        "lr": 0.001,
+        "batch_size": 2048,
+        "temp": 0.5,
+        "ssl_reg": 0.0005,
+        "emb_reg": 0.000125,
+        "cen_reg": 0.0001,
+        "n_intents": 128,
+        "n_layers": 2
+      },
+      "TIDCCF": {
+        "lr": 0.001,
+        "batch_size": 2048,
+        "temp": 0.5,
+        "ssl_reg": 0.0005,
+        "emb_reg": 0.000125,
+        "cen_reg": 0.0001,
+        "n_intents": 128,
+        "n_layers": 2,
+        "time_mode": "both",
+        "time_ref": "global",
+        "time_window": 365.0,
+        "beta": 0.5,
+        "intent_routing": "dot",
+        "intent_temp": 0.2,
+        "proto_reg": 0.0,
+        "balance_reg": 0.0
+      }
+    },
+    "epochs": 80,
+    "validation_logs": {
+      "DCCF": "ReChorus/log/E5v2-step1c/DCCF-ML_1MTOPK-s0-34c86a545a11c7bd.txt",
+      "TIDCCF": "ReChorus/log/E5v2-p2-m2-strength/TIDCCF-ML_1MTOPK-s0-123f4dd656bd7523.txt",
+      "intent_only": "ReChorus/log/E5v2-p2-m1-balance/TIDCCF-ML_1MTOPK-s0-00b95e839a16a591.txt",
+      "time_prior": "ReChorus/log/E5v2-p2-m2-strength/TIDCCF-ML_1MTOPK-s0-123f4dd656bd7523.txt"
+    },
+    "retained_modules": {
+      "m1": false,
+      "m2": true
+    },
+    "intent_only": {
+      "lr": 0.001,
+      "batch_size": 2048,
+      "temp": 0.5,
+      "ssl_reg": 0.0005,
+      "emb_reg": 0.000125,
+      "cen_reg": 0.0001,
+      "n_intents": 64,
+      "n_layers": 2,
+      "time_mode": "none",
+      "time_ref": "user",
+      "time_window": 10.0,
+      "beta": 0.2,
+      "intent_routing": "cosine",
+      "intent_temp": 0.5,
+      "proto_reg": 0.05,
+      "balance_reg": 0.05
+    },
+    "time_only": {
+      "lr": 0.001,
+      "batch_size": 2048,
+      "temp": 0.5,
+      "ssl_reg": 0.0005,
+      "emb_reg": 0.000125,
+      "cen_reg": 0.0001,
+      "n_intents": 128,
+      "n_layers": 2,
+      "time_mode": "both",
+      "time_ref": "global",
+      "time_window": 365.0,
+      "beta": 0.5,
+      "intent_routing": "dot",
+      "intent_temp": 0.2,
+      "proto_reg": 0.0,
+      "balance_reg": 0.0
+    },
+    "matched_capacity": {
+      "lr": 0.001,
+      "batch_size": 2048,
+      "temp": 0.5,
+      "ssl_reg": 0.0005,
+      "emb_reg": 0.000125,
+      "cen_reg": 0.0001,
+      "n_intents": 64,
+      "n_layers": 2
+    }
+  }
+}

@@ -1,2 +1,3 @@
 dataset,model,run,device,threads,rows,batches,batch_size,repeats,cached_median_s,uncached_median_s,speedup,split
-ML_1MTOPK,DCCF,DCCF-ML_1MTOPK-s0-34c86a545a11c7bd,cpu,2,2589,11,256,3,0.6867,7.5726,11.028,dev
+ML_1MTOPK,DCCF,DCCF-ML_1MTOPK-s0-34c86a545a11c7bd,cpu,2,2589,11,256,3,2.3502,26.3376,11.207,dev
+ML_1MTOPK,TIDCCF,TIDCCF-ML_1MTOPK-s0-123f4dd656bd7523,cpu,2,2589,11,256,3,1.9309,20.7270,10.735,dev

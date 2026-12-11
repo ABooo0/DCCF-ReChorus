@@ -23,6 +23,7 @@ RESULTS = ROOT / "results/v2"
 DATASET = "ML_1MTOPK"
 FIGURE_SIZE = (165 / 25.4, 105 / 25.4)
 MODEL_STYLES = {"DCCF": ("DCCF-v2", "#68717D", "--"), "TIDCCF": ("TIDCCF-v2", "#006B96", "-")}
+M1_STYLE = ("M1 only (E4)", "#A6492A", ":")
 
 
 @torch.no_grad()
@@ -66,15 +67,16 @@ def genre_matrix(rows, stage, run):
 def plot(geometry, enrichment, output):
     values = defaultdict(dict)
     sources = defaultdict(set)
+    styles = {**MODEL_STYLES, "M1": M1_STYLE}
     for row in geometry:
         model = row["model"]
         key = int(row["prototype_1"]), int(row["prototype_2"])
         value = float(row["cosine"])
-        if model not in MODEL_STYLES or key in values[model] or key[0] >= key[1] or not isfinite(value) or abs(value) > 1.0000001:
+        if model not in styles or key in values[model] or key[0] >= key[1] or not isfinite(value) or abs(value) > 1.0000001:
             raise ValueError(f"Invalid item-prototype cosine pair for {model}: {key}")
         values[model][key] = value
         sources[model].add((row["stage"], row["run"]))
-    if set(values) != set(MODEL_STYLES) or any(len(entries) != 1 for entries in sources.values()):
+    if not MODEL_STYLES.keys() <= values.keys() or any(len(entries) != 1 for entries in sources.values()):
         raise ValueError("Expected one MovieLens checkpoint per model for the geometry panel")
     (stage, run), = sources["TIDCCF"]
     matrix, genres, intents, plotted, total = genre_matrix(enrichment, stage, run)
@@ -82,18 +84,22 @@ def plot(geometry, enrichment, output):
     configure("dccf-e9-intent-semantics")
     figure, (left, right) = plt.subplots(1, 2, figsize=FIGURE_SIZE, width_ratios=(0.94, 1.35))
     figure.subplots_adjust(left=0.13, right=0.966, bottom=0.32, top=0.89, wspace=0.58)
-    for model, (name, color, style) in MODEL_STYLES.items():
-        distribution = np.sort(list(values[model].values()))
+    for model, distribution_rows in values.items():
+        name, color, style = styles[model]
+        distribution = np.sort(list(distribution_rows.values()))
         percent = 100 * np.arange(1, len(distribution) + 1) / len(distribution)
         left.step(np.r_[-1, distribution, 1], np.r_[0, percent, 100], where="post", color=color,
-                  linestyle=style, linewidth=1.4, label=name)
+                  linestyle=style, linewidth=1.4, label=name, zorder=3 if model == "DCCF" else 2)
     left.set_title("a   Item-prototype geometry", loc="left", fontsize=9, fontweight="bold", pad=8)
-    left.set(xlabel="Pairwise cosine", ylabel="Cumulative prototype pairs", xlim=(-1, 1), ylim=(0, 104))
+    left.set(xlabel="Pairwise cosine", ylabel="Cumulative prototype pairs", xlim=(-1, 1.03), ylim=(0, 104))
     left.set_xticks((-1, -0.5, 0, 0.5, 1))
     left.yaxis.set_major_formatter(PercentFormatter(xmax=100, decimals=0))
     left.tick_params(width=0.65, length=2.8)
     left.legend(loc="lower right", fontsize=7.3)
     left.grid(axis="y", color="#E1E5E8", linewidth=0.5)
+    if all(min(values[model].values()) >= 0.999 for model in MODEL_STYLES):
+        left.text(0.95, 0.91, "Final models overlap at 1.0", transform=left.transAxes,
+                  ha="right", fontsize=7.2, color="#546474")
 
     palette = LinearSegmentedColormap.from_list("genre-enrichment", ("#A6492A", "#F7F8FA", "#006B96"))
     ceiling = max(2, float(matrix.max()))
@@ -127,13 +133,18 @@ def read_rows(path):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--logs", nargs=2, type=Path, metavar=("DCCF_LOG", "TIDCCF_LOG"))
+    parser.add_argument("--m1-log", type=Path, help="Formal seed 0 intent-only ablation")
     parser.add_argument("--geometry", type=Path, default=RESULTS / "intent_prototype_pairs.csv")
     parser.add_argument("--enrichment", type=Path, default=RESULTS / "intent_category_enrichment.csv")
     parser.add_argument("--output", type=Path, default=RESULTS / "figures/intent_diagnostics")
     args = parser.parse_args()
+    if args.m1_log and (not args.logs or not args.m1_log.parent.name.startswith("E4v2-intent-only-")):
+        parser.error("Provide an E4-v2 intent-only log alongside the two main logs")
     if args.logs:
         torch.set_num_threads(2)
         geometry = [row for log, model in zip(args.logs, MODEL_STYLES, strict=True) for row in prototype_pairs(log, model)]
+        if args.m1_log:
+            geometry.extend({**row, "model": "M1"} for row in prototype_pairs(args.m1_log, "TIDCCF"))
         args.geometry.parent.mkdir(parents=True, exist_ok=True)
         with args.geometry.open("w", encoding="utf-8", newline="") as handle:
             table = csv.DictWriter(handle, fieldnames=geometry[0])

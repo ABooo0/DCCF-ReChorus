@@ -20,7 +20,8 @@ def word_element(tag, **attrs):
     return element
 
 
-def add_three_line_table(document, caption, headers, rows, widths, results_dir, bindings, *, note=None):
+def add_three_line_table(document, caption, headers, rows, widths, results_dir, bindings, *,
+                         note=None, keep_together=False):
     if not headers or len(headers) != len(widths) or any(width <= 0 for width in widths):
         raise ValueError("Each report column requires a positive width")
     rows = list(rows)
@@ -72,6 +73,7 @@ def add_three_line_table(document, caption, headers, rows, widths, results_dir, 
         column.width = width
     for y, (row, values) in enumerate(zip(table.rows, (headers, *resolved), strict=True)):
         header = y == 0
+        keep_with_next = header or (keep_together and (y < len(resolved) or note is not None))
         row._tr.get_or_add_trPr().append(word_element("cantSplit"))
         if header:
             row._tr.get_or_add_trPr().append(word_element("tblHeader", val="true"))
@@ -85,7 +87,7 @@ def add_three_line_table(document, caption, headers, rows, widths, results_dir, 
             paragraph = cell.paragraphs[0]
             paragraph.style = document.styles["Course Cell"]
             paragraph.alignment = WD_ALIGN_PARAGRAPH.LEFT if x == 0 else WD_ALIGN_PARAGRAPH.RIGHT
-            paragraph.paragraph_format.keep_with_next = header
+            paragraph.paragraph_format.keep_with_next = keep_with_next
             paragraph.add_run(value).bold = header
     if note:
         foot = document.add_paragraph(note, style="Course Note")

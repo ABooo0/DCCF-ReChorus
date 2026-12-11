@@ -1,0 +1,7 @@
+dataset,model,seed,epoch_limit,diagnostics,lr,batch_size,temp,ssl_reg,emb_reg,cen_reg,n_intents,n_layers,time_mode,time_ref,time_window,beta,proto_reg,balance_reg,intent_routing,intent_temp,best_epoch,dev_sampled_NDCG@10,dev_full_NDCG@10,log
+ML_1MTOPK,TIDCCF,0,80,True,0.001,2048,0.5,0.0005,0.000125,0.0001,128,2,aug,user,10.0,0.2,0.0,0.0,dot,0.2,13,0.3360,0.04340273,ReChorus/log/E5v2-p2-m2-placement/TIDCCF-ML_1MTOPK-s0-9b2711d00177c31b.txt
+ML_1MTOPK,TIDCCF,0,80,True,0.001,2048,0.5,0.0005,0.000125,0.0001,128,2,aug,global,30.0,0.2,0.0,0.0,dot,0.2,13,0.3377,0.04430833,ReChorus/log/E5v2-p2-m2-placement/TIDCCF-ML_1MTOPK-s0-4c247227ad8a277b.txt
+ML_1MTOPK,TIDCCF,0,80,True,0.001,2048,0.5,0.0005,0.000125,0.0001,128,2,base,user,10.0,0.2,0.0,0.0,dot,0.2,13,0.3348,0.04378399,ReChorus/log/E5v2-p2-m2-placement/TIDCCF-ML_1MTOPK-s0-786eb1d5c4d0fa8b.txt
+ML_1MTOPK,TIDCCF,0,80,True,0.001,2048,0.5,0.0005,0.000125,0.0001,128,2,base,global,30.0,0.2,0.0,0.0,dot,0.2,13,0.3377,0.04443906,ReChorus/log/E5v2-p2-m2-placement/TIDCCF-ML_1MTOPK-s0-4da7d8c256ef0e8a.txt
+ML_1MTOPK,TIDCCF,0,80,True,0.001,2048,0.5,0.0005,0.000125,0.0001,128,2,both,user,10.0,0.2,0.0,0.0,dot,0.2,13,0.3340,0.04355024,ReChorus/log/E5v2-p2-m2-placement/TIDCCF-ML_1MTOPK-s0-92fe7ed7387951dc.txt
+ML_1MTOPK,TIDCCF,0,80,True,0.001,2048,0.5,0.0005,0.000125,0.0001,128,2,both,global,30.0,0.2,0.0,0.0,dot,0.2,13,0.3378,0.04439944,ReChorus/log/E5v2-p2-m2-placement/TIDCCF-ML_1MTOPK-s0-8a09e236c775135f.txt

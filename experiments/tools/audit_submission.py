@@ -21,8 +21,9 @@ def checked_names(archive):
         name = entry.filename
         member = PurePosixPath(name)
         portable = member.as_posix().casefold()
-        if (not member.parts or name.startswith("/") or ":" in name or "\\" in name or
-                any(part != part.rstrip(" .") for part in member.parts) or
+        if (not member.parts or member.is_absolute() or member.as_posix() != name.rstrip("/") or
+                ":" in name or "\\" in name or
+                any(part == ".." or part != part.rstrip(" .") for part in member.parts) or
                 S_ISLNK(entry.external_attr >> 16) or portable in names):
             raise ValueError(f"Unexpected or ambiguous ZIP entry: {name}")
         names.add(portable)
@@ -62,7 +63,7 @@ def restore_logs(repo):
         archive.extractall(repo / "ReChorus/log")
 
 
-def verify(repo, report, tag, seed_count):
+def verify(repo, report, tag, seed_count, benchmark_tag):
     def python(*args):
         subprocess.run([sys.executable, *args], cwd=repo, check=True)
 
@@ -71,35 +72,40 @@ def verify(repo, report, tag, seed_count):
     restore_logs(repo)
     python("-m", "unittest", "discover", "-s", "experiments/tests")
     python("experiments/audit_formal.py", "--tag", tag, "--seed-count", str(seed_count))
+    python("experiments/benchmark_models.py", "--datasets", "Grocery_and_Gourmet_Food", "ML_1MTOPK",
+           "--tag", benchmark_tag, "--gpu", "0", "--verify-only")
     summary_flag = ("--version", "v2", "--tag", tag)
+    tools = "experiments/tools/"
     recipes = {
-        "local_runs.csv": ("collect_results.py", "--version", "v2"),
-        "main_test_summary.csv": ("summarize_main.py", *summary_flag),
-        "protocol_comparison.csv": ("compare_protocols.py", *summary_flag),
-        "checkpoint_selection.csv": ("compare_protocols.py", *summary_flag, "--selection-comparison"),
-        "ablation_summary.csv": ("summarize_ablations.py", *summary_flag),
-        "noise_robustness.csv": ("noise_summary.py", *summary_flag, "--time-tags", f"{tag}-aug", f"{tag}-both"),
+        "local_runs.csv": (tools + "collect_results.py", "--version", "v2"),
+        "main_test_summary.csv": (tools + "summarize_main.py", *summary_flag),
+        "protocol_comparison.csv": (tools + "compare_protocols.py", *summary_flag),
+        "checkpoint_selection.csv": (tools + "compare_protocols.py", *summary_flag, "--selection-comparison"),
+        "ablation_summary.csv": (tools + "summarize_ablations.py", *summary_flag),
+        "sensitivity_summary.csv": ("experiments/summarize_sensitivity.py", "--tag", tag),
+        "noise_robustness.csv": (tools + "noise_summary.py", *summary_flag, "--time-tags", f"{tag}-aug", f"{tag}-both"),
     }
     for filename, (program, *flags) in recipes.items():
         output = repo / V2 / filename
         expected = output.read_text(encoding="utf-8")
-        python(f"experiments/tools/{program}", *flags)
+        python(program, *flags)
         if output.read_text(encoding="utf-8") != expected:
             raise ValueError(f"The packaged {filename} differs from the regenerated table")
-    print("All six summary tables reproduce from the packaged CSVs and native logs")
+    print(f"All {len(recipes)} summary tables reproduce from the packaged CSVs and native logs")
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("package", type=Path)
     parser.add_argument("--tag", required=True, help="Tag used for the frozen formal experiments")
+    parser.add_argument("--benchmark-tag", default="rtx4060", help="Tag of the packaged same-GPU benchmark")
     parser.add_argument("--seed-count", type=int, choices=(3, 5), default=5)
     args = parser.parse_args()
     if args.package.name != SUBMISSION:
         parser.error(f"Expected the course filename {SUBMISSION}")
     with TemporaryDirectory(prefix="dccf-submission-audit-") as folder:
         repo, report = extract_submission(args.package, Path(folder))
-        verify(repo, report, args.tag, args.seed_count)
+        verify(repo, report, args.tag, args.seed_count, args.benchmark_tag)
 
 
 if __name__ == "__main__":

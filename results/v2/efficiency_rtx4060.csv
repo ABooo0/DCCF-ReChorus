@@ -1,0 +1,4 @@
+dataset,model,gpu,runtime,batch_size,epochs,first_epoch_seconds,median_epoch_seconds,peak_cuda_allocated_mib,log
+Grocery_and_Gourmet_Food,LightGCN,NVIDIA GeForce RTX 4060 Laptop GPU (CUDA runtime 12.6),"Python 3.14.2, PyTorch 2.10.0+cu126, pandas 2.3.3, NumPy 2.4.1",2048,6,2.8,0.9,78.0,ReChorus/log/E8v2-rtx4060/LightGCN-Grocery_and_Gourmet_Food-s0.txt
+Grocery_and_Gourmet_Food,DCCF,NVIDIA GeForce RTX 4060 Laptop GPU (CUDA runtime 12.6),"Python 3.14.2, PyTorch 2.10.0+cu126, pandas 2.3.3, NumPy 2.4.1",2048,6,5.8,3.7,1016.0,ReChorus/log/E8v2-rtx4060/DCCF-Grocery_and_Gourmet_Food-s0.txt
+Grocery_and_Gourmet_Food,TIDCCF,NVIDIA GeForce RTX 4060 Laptop GPU (CUDA runtime 12.6),"Python 3.14.2, PyTorch 2.10.0+cu126, pandas 2.3.3, NumPy 2.4.1",2048,6,5.7,3.7,1016.0,ReChorus/log/E8v2-rtx4060/TIDCCF-Grocery_and_Gourmet_Food-s0.txt

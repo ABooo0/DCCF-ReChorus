@@ -1,11 +1,10 @@
 """Compare noisy Grocery runs to their clean, same-seed test baselines."""
 
 import argparse
-import csv
 import json
 from pathlib import Path
 
-from compare_protocols import full_catalog_tests
+from compare_protocols import full_catalog_tests, write_summary
 from summarize_main import ROOT, read_csv, select_runs, summary_arguments
 
 
@@ -84,10 +83,7 @@ def main():
     if not rows:
         raise SystemExit("No completed noisy-data runs with a matched clean baseline")
     rows.sort(key=lambda r: (r["model"], r.get("time_mode", ""), r["seed"], r["noise_percent"]))
-    with (folder / "noise_robustness.csv").open("w", encoding="utf-8", newline="") as dest:
-        writer = csv.DictWriter(dest, fieldnames=rows[0])
-        writer.writeheader()
-        writer.writerows(rows)
+    write_summary(folder / "noise_robustness.csv", rows)
     print(f"Compared {len(rows)} noisy test runs with their clean baselines")
 
 

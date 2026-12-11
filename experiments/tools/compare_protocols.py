@@ -5,6 +5,7 @@ import csv
 import json
 from pathlib import Path
 from statistics import mean, stdev
+from tempfile import TemporaryDirectory
 
 from summarize_main import ROOT, read_csv, select_runs, summary_arguments
 
@@ -84,10 +85,13 @@ def main():
 
 
 def write_summary(path, rows):
-    with path.open("w", encoding="utf-8", newline="") as dest:
-        writer = csv.DictWriter(dest, fieldnames=rows[0])
-        writer.writeheader()
-        writer.writerows(rows)
+    with TemporaryDirectory(dir=path.parent, prefix="rank-summary-") as folder:
+        staged = Path(folder) / path.name
+        with staged.open("w", encoding="utf-8", newline="") as dest:
+            writer = csv.DictWriter(dest, fieldnames=rows[0])
+            writer.writeheader()
+            writer.writerows(rows)
+        staged.replace(path)
 
 
 if __name__ == "__main__":

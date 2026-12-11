@@ -36,6 +36,25 @@ def tables(document):
     ]
 
 
+def format_binding(binding, results_dir, cached_tables):
+    source = (results_dir / binding["csv"]).resolve()
+    if not source.is_relative_to(results_dir) or source.suffix.lower() != ".csv":
+        raise ValueError(f"Expected a CSV inside the results directory: {source}")
+    if source not in cached_tables:
+        with source.open(encoding="utf-8-sig", newline="") as handle:
+            cached_tables[source] = list(csv.DictReader(handle))
+    match = [record for record in cached_tables[source]
+             if all(record[key] == str(value) for key, value in binding["where"].items())]
+    address = tuple(binding[key] for key in ("table", "row", "column"))
+    if len(match) != 1:
+        raise ValueError(f"Expected one source row for cell {address}, found {len(match)} in {source.name}")
+    values = [Decimal(match[0][key]) for key in binding["columns"]]
+    placeholders = [field for _, field, _, _ in Formatter().parse(binding["format"]) if field is not None]
+    if not values or len(placeholders) != len(values) or any(field != "" for field in placeholders):
+        raise ValueError(f"Use one positional format placeholder for each CSV value in cell {address}")
+    return binding["format"].format(*values)
+
+
 def audit_numbers(word_tables, bindings, results_dir):
     if not bindings:
         raise ValueError("The report table audit requires the CSV source for each numeric cell")
@@ -48,23 +67,9 @@ def audit_numbers(word_tables, bindings, results_dir):
             raise ValueError(f"Duplicate or invalid table cell: {address}")
         table, row, column = (index - 1 for index in address)
         actual = word_tables[table][row][column]
-        source = (results_dir / binding["csv"]).resolve()
-        if not source.is_relative_to(results_dir) or source.suffix.lower() != ".csv":
-            raise ValueError(f"Expected a CSV inside the results directory: {source}")
-        if source not in cached_tables:
-            with source.open(encoding="utf-8-sig", newline="") as handle:
-                cached_tables[source] = list(csv.DictReader(handle))
-        match = [record for record in cached_tables[source]
-                 if all(record[key] == str(value) for key, value in binding["where"].items())]
-        if len(match) != 1:
-            raise ValueError(f"Expected one source row for cell {address}, found {len(match)} in {source.name}")
-        values = [Decimal(match[0][key]) for key in binding["columns"]]
-        placeholders = [field for _, field, _, _ in Formatter().parse(binding["format"]) if field is not None]
-        if not values or len(placeholders) != len(values) or any(field != "" for field in placeholders):
-            raise ValueError(f"Use one positional format placeholder for each CSV value in cell {address}")
-        expected = binding["format"].format(*values)
+        expected = format_binding(binding, results_dir, cached_tables)
         if " ".join(actual.split()) != " ".join(expected.split()):
-            raise ValueError(f"Cell {address} has {actual!r}. {source.name} gives {expected!r}")
+            raise ValueError(f"Cell {address} has {actual!r}. {binding['csv']} gives {expected!r}")
         audited.add(address)
     missing = [
         (table, row, column) for table, rows in enumerate(word_tables, 1)

@@ -156,6 +156,13 @@ def study_rows(study, dataset, tag, seeds, frozen, reusable):
                 yield main_row(source, "LightGCN", seed, tag)
 
 
+def reusable_baselines(folder):
+    full = full_catalog_tests(folder)
+    return {(dataset, model, seed): row for (dataset, model), runs in eligible_runs(folder).items()
+            if model not in FAMILY for seed, row in runs.items()
+            if (row["stage"], Path(row["log"]).stem) in full}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--tag", required=True, type=safe_tag)
@@ -176,13 +183,7 @@ def main():
         parser.error("Provide --output for the Slurm grid")
     path = folder / f"frozen_{args.tag}.json"
     frozen = json.loads(path.read_text(encoding="utf-8"))
-    reusable = set()
-    if args.study == "E1":
-        full = full_catalog_tests(folder.parent)
-        for (dataset, model), runs in eligible_runs(folder.parent).items():
-            if model not in FAMILY:
-                reusable.update((dataset, model, seed) for seed, row in runs.items()
-                                if (row["stage"], Path(row["log"]).stem) in full)
+    reusable = reusable_baselines(folder.parent) if args.study == "E1" else {}
     rows = [row for dataset in dict.fromkeys(args.datasets) for row in study_rows(
         args.study, dataset, args.tag, tuple(range(args.seed_count)), frozen[dataset], reusable)]
     if not rows:

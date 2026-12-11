@@ -62,7 +62,7 @@ def restore_logs(repo):
         archive.extractall(repo / "ReChorus/log")
 
 
-def verify(repo, report, tag):
+def verify(repo, report, tag, seed_count):
     def python(*args):
         subprocess.run([sys.executable, *args], cwd=repo, check=True)
 
@@ -70,6 +70,7 @@ def verify(repo, report, tag):
     python(report_audit, str(report), str(V2 / "report_cells.json"), "--results-dir", str(V2))
     restore_logs(repo)
     python("-m", "unittest", "discover", "-s", "experiments/tests")
+    python("experiments/audit_formal.py", "--tag", tag, "--seed-count", str(seed_count))
     summary_flag = ("--version", "v2", "--tag", tag)
     recipes = {
         "local_runs.csv": ("collect_results.py", "--version", "v2"),
@@ -92,12 +93,13 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("package", type=Path)
     parser.add_argument("--tag", required=True, help="Tag used for the frozen formal experiments")
+    parser.add_argument("--seed-count", type=int, choices=(3, 5), default=5)
     args = parser.parse_args()
     if args.package.name != SUBMISSION:
         parser.error(f"Expected the course filename {SUBMISSION}")
     with TemporaryDirectory(prefix="dccf-submission-audit-") as folder:
         repo, report = extract_submission(args.package, Path(folder))
-        verify(repo, report, args.tag)
+        verify(repo, report, args.tag, args.seed_count)
 
 
 if __name__ == "__main__":

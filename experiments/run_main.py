@@ -128,7 +128,7 @@ def run_training(stage, name, command, env, *, dev_only=False, require_checkpoin
     return log
 
 
-def main():
+def planned_runs(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--datasets", nargs="+", required=True,
                         choices=["Grocery_and_Gourmet_Food", "ML_1MTOPK",
@@ -145,7 +145,7 @@ def main():
     parser.add_argument("--ablation", choices=ABLATIONS)
     for name, kind in {"lr": float, "batch_size": int, **DCCF_PARAMS, **TIDCCF_PARAMS}.items():
         parser.add_argument("--" + name.replace("_", "-"), type=kind)
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     values = {
         name: getattr(args, name) for name in ("lr", "batch_size", *DCCF_PARAMS, *TIDCCF_PARAMS)
         if getattr(args, name) is not None
@@ -209,8 +209,13 @@ def main():
                     command.append("--test_final_only")
                 if args.dev_selection == "full":
                     command.extend(("--dev_selection", "full"))
-                run_training(stage, name, command + MODELS[model] + model_options(values) + overrides, env,
-                             dev_only=dev_only, require_checkpoint=bool(args.tag) and model != "POP")
+                command += MODELS[model] + model_options(values) + overrides
+                yield stage, name, command, env, dev_only, bool(args.tag) and model != "POP"
+
+
+def main():
+    for stage, name, command, env, dev_only, require_checkpoint in planned_runs():
+        run_training(stage, name, command, env, dev_only=dev_only, require_checkpoint=require_checkpoint)
 
 
 if __name__ == "__main__":

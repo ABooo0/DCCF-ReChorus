@@ -1,0 +1,2 @@
+dataset,model,seed,epoch_limit,diagnostics,lr,batch_size,temp,ssl_reg,emb_reg,cen_reg,n_intents,n_layers,time_mode,time_ref,time_window,beta,proto_reg,balance_reg,intent_routing,intent_temp,best_epoch,dev_sampled_NDCG@10,dev_full_NDCG@10,log
+Grocery_and_Gourmet_Food,TIDCCF,0,80,True,0.0003,2048,1.0,0.001,0.0005,0.0001,32,2,base,global,30.0,0.2,0.05,0.05,cosine,0.5,47,0.3539,0.03088281,ReChorus/log/E5v2-sensitivity-frozen-v2/TIDCCF-Grocery_and_Gourmet_Food-s0-94eab437396ab1f2.txt

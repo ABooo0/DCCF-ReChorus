@@ -1,0 +1,122 @@
+{
+  "dataset": "ML_1MTOPK",
+  "parameters": {
+    "lr": 0.001,
+    "batch_size": 2048,
+    "temp": 0.5,
+    "ssl_reg": 0.0005,
+    "emb_reg": 0.000125,
+    "cen_reg": 0.0001,
+    "n_intents": 128,
+    "n_layers": 2
+  },
+  "selected": {
+    "dataset": "ML_1MTOPK",
+    "model": "DCCF",
+    "seed": "0",
+    "epoch_limit": "80",
+    "diagnostics": "True",
+    "lr": "0.001",
+    "batch_size": "2048",
+    "temp": "0.5",
+    "ssl_reg": "0.0005",
+    "emb_reg": "0.000125",
+    "cen_reg": "0.0001",
+    "n_intents": "128",
+    "n_layers": "2",
+    "best_epoch": "13",
+    "dev_sampled_NDCG@10": "0.3377",
+    "dev_full_NDCG@10": "0.04421215",
+    "log": "ReChorus/log/E5v2-step1c/DCCF-ML_1MTOPK-s0-34c86a545a11c7bd.txt"
+  },
+  "control": {
+    "dataset": "ML_1MTOPK",
+    "model": "DCCF",
+    "seed": "0",
+    "epoch_limit": "80",
+    "diagnostics": "True",
+    "lr": "0.001",
+    "batch_size": "2048",
+    "temp": "1.0",
+    "ssl_reg": "0.001",
+    "emb_reg": "2.5e-05",
+    "cen_reg": "0.005",
+    "n_intents": "128",
+    "n_layers": "2",
+    "best_epoch": "3",
+    "dev_sampled_NDCG@10": "0.3232",
+    "dev_full_NDCG@10": "0.03774222",
+    "log": "ReChorus/log/E5v2-control/DCCF-ML_1MTOPK-s0-1d53071e1d67c7d7.txt"
+  },
+  "historical_v1_sampled": 0.3241,
+  "improvement_over_dev_only_control": {
+    "dev_sampled_NDCG@10": 0.014500000000000013,
+    "dev_full_NDCG@10": 0.006469929999999999
+  },
+  "selected_epoch_diagnostics": {
+    "stage": "E5v2-step1c",
+    "run": "DCCF-ML_1MTOPK-s0-34c86a545a11c7bd",
+    "epoch": 13,
+    "dev_NDCG@10": 0.3377093450120306,
+    "bpr_loss": 0.15815626084804535,
+    "emb_loss": 0.04760274663567543,
+    "cen_loss": 0.0014885918935760856,
+    "cl_loss": 0.03839857876300812,
+    "mean_output_norm": 2.8311755657196045,
+    "mean_initial_norm": 0.32097864151000977,
+    "mean_prototype_norm_user": 0.30536842346191406,
+    "mean_top_probability_user": 0.007812840314254669,
+    "mean_assignment_entropy_user": 4.85203032272979,
+    "effective_intents_user": 128.00000754912466,
+    "mutual_information_user": 1.673621241593537e-10,
+    "mean_prototype_norm_item": 0.1485489308834076,
+    "mean_top_probability_item": 0.00781255736142397,
+    "mean_assignment_entropy_item": 4.852030322724222,
+    "effective_intents_item": 128.0000075274621,
+    "mutual_information_item": 3.6912695122737205e-12,
+    "output_norm_ratio": 8.820448464734728
+  },
+  "gate": {
+    "best_epoch_at_least_10": true,
+    "both_metrics_above_control": true,
+    "sampled_above_historical_v1": true,
+    "both_sides_flat_below_2_over_k": true
+  },
+  "stages": {
+    "control": {
+      "table": "results/v2/val_movielens_control.csv",
+      "selected_log": "ReChorus/log/E5v2-control/DCCF-ML_1MTOPK-s0-1d53071e1d67c7d7.txt",
+      "pareto_frontier": [
+        "ReChorus/log/E5v2-control/DCCF-ML_1MTOPK-s0-1d53071e1d67c7d7.txt"
+      ]
+    },
+    "1a": {
+      "table": "results/v2/val_movielens_step1a.csv",
+      "selected_log": "ReChorus/log/E5v2-step1a/DCCF-ML_1MTOPK-s0-72de09e88e2dbd6a.txt",
+      "pareto_frontier": [
+        "ReChorus/log/E5v2-step1a/DCCF-ML_1MTOPK-s0-d7d8178d4d8cc9b3.txt",
+        "ReChorus/log/E5v2-step1a/DCCF-ML_1MTOPK-s0-4ef7b56f5aa343af.txt",
+        "ReChorus/log/E5v2-step1a/DCCF-ML_1MTOPK-s0-72de09e88e2dbd6a.txt"
+      ]
+    },
+    "1b": {
+      "table": "results/v2/val_movielens_step1b.csv",
+      "selected_log": "ReChorus/log/E5v2-step1a/DCCF-ML_1MTOPK-s0-72de09e88e2dbd6a.txt",
+      "pareto_frontier": [
+        "ReChorus/log/E5v2-step1a/DCCF-ML_1MTOPK-s0-72de09e88e2dbd6a.txt",
+        "ReChorus/log/E5v2-step1b/DCCF-ML_1MTOPK-s0-72de09e88e2dbd6a.txt",
+        "ReChorus/log/E5v2-step1b/DCCF-ML_1MTOPK-s0-f7b732c613a72680.txt"
+      ]
+    },
+    "1c": {
+      "table": "results/v2/val_movielens_step1c.csv",
+      "selected_log": "ReChorus/log/E5v2-step1c/DCCF-ML_1MTOPK-s0-34c86a545a11c7bd.txt",
+      "pareto_frontier": [
+        "ReChorus/log/E5v2-step1c/DCCF-ML_1MTOPK-s0-6fe0173dce971c44.txt",
+        "ReChorus/log/E5v2-step1c/DCCF-ML_1MTOPK-s0-50f34ed5f4fc5ebb.txt",
+        "ReChorus/log/E5v2-step1c/DCCF-ML_1MTOPK-s0-34c86a545a11c7bd.txt",
+        "ReChorus/log/E5v2-step1c/DCCF-ML_1MTOPK-s0-3f0e3208acb23939.txt"
+      ]
+    }
+  }
+}

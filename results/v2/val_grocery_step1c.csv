@@ -1,0 +1,16 @@
+dataset,model,seed,epoch_limit,diagnostics,lr,batch_size,temp,ssl_reg,emb_reg,cen_reg,n_intents,n_layers,best_epoch,dev_sampled_NDCG@10,dev_full_NDCG@10,log
+Grocery_and_Gourmet_Food,DCCF,0,80,True,0.0003,2048,0.2,0.0,0.0005,0.0001,32,2,47,0.3740,0.03249732,ReChorus/log/E5v2-step1c/DCCF-Grocery_and_Gourmet_Food-s0-fdecb29f28fb2f14.txt
+Grocery_and_Gourmet_Food,DCCF,0,80,True,0.0003,2048,0.2,0.0005,0.0005,0.0001,32,2,47,0.3733,0.03341818,ReChorus/log/E5v2-step1c/DCCF-Grocery_and_Gourmet_Food-s0-d7860d5de013cd2d.txt
+Grocery_and_Gourmet_Food,DCCF,0,80,True,0.0003,2048,0.2,0.002,0.0005,0.0001,32,2,13,0.3588,0.03206728,ReChorus/log/E5v2-step1c/DCCF-Grocery_and_Gourmet_Food-s0-9454ba747a1cfb7b.txt
+Grocery_and_Gourmet_Food,DCCF,0,80,True,0.0003,2048,0.2,0.01,0.0005,0.0001,32,2,3,0.3326,0.02724355,ReChorus/log/E5v2-step1c/DCCF-Grocery_and_Gourmet_Food-s0-edd0bc3184fdcb7d.txt
+Grocery_and_Gourmet_Food,DCCF,0,80,True,0.0003,2048,0.2,0.05,0.0005,0.0001,32,2,2,0.2639,0.02706853,ReChorus/log/E5v2-step1c/DCCF-Grocery_and_Gourmet_Food-s0-a9c0fea55583cd7e.txt
+Grocery_and_Gourmet_Food,DCCF,0,80,True,0.0003,2048,0.5,0.0,0.0005,0.0001,32,2,47,0.3740,0.03249732,ReChorus/log/E5v2-step1c/DCCF-Grocery_and_Gourmet_Food-s0-01e78c5c8e3c7843.txt
+Grocery_and_Gourmet_Food,DCCF,0,80,True,0.0003,2048,0.5,0.0005,0.0005,0.0001,32,2,47,0.3740,0.03290310,ReChorus/log/E5v2-step1c/DCCF-Grocery_and_Gourmet_Food-s0-fb7ca21860855162.txt
+Grocery_and_Gourmet_Food,DCCF,0,80,True,0.0003,2048,0.5,0.002,0.0005,0.0001,32,2,33,0.3714,0.03252841,ReChorus/log/E5v2-step1c/DCCF-Grocery_and_Gourmet_Food-s0-73ba0c9380203463.txt
+Grocery_and_Gourmet_Food,DCCF,0,80,True,0.0003,2048,0.5,0.01,0.0005,0.0001,32,2,6,0.3471,0.02867834,ReChorus/log/E5v2-step1c/DCCF-Grocery_and_Gourmet_Food-s0-c2d798aebfda6fd4.txt
+Grocery_and_Gourmet_Food,DCCF,0,80,True,0.0003,2048,0.5,0.05,0.0005,0.0001,32,2,5,0.3141,0.02830774,ReChorus/log/E5v2-step1c/DCCF-Grocery_and_Gourmet_Food-s0-37ea15b5e0171318.txt
+Grocery_and_Gourmet_Food,DCCF,0,80,True,0.0003,2048,1.0,0.0,0.0005,0.0001,32,2,47,0.3740,0.03249732,ReChorus/log/E5v2-step1c/DCCF-Grocery_and_Gourmet_Food-s0-b98a702530834437.txt
+Grocery_and_Gourmet_Food,DCCF,0,80,True,0.0003,2048,1.0,0.0005,0.0005,0.0001,32,2,47,0.3740,0.03262055,ReChorus/log/E5v2-step1c/DCCF-Grocery_and_Gourmet_Food-s0-8449a0b8a4256230.txt
+Grocery_and_Gourmet_Food,DCCF,0,80,True,0.0003,2048,1.0,0.002,0.0005,0.0001,32,2,47,0.3736,0.03312342,ReChorus/log/E5v2-step1c/DCCF-Grocery_and_Gourmet_Food-s0-d8797a37d84d1074.txt
+Grocery_and_Gourmet_Food,DCCF,0,80,True,0.0003,2048,1.0,0.01,0.0005,0.0001,32,2,13,0.3592,0.03175022,ReChorus/log/E5v2-step1c/DCCF-Grocery_and_Gourmet_Food-s0-2bb3cde40e79ce78.txt
+Grocery_and_Gourmet_Food,DCCF,0,80,True,0.0003,2048,1.0,0.05,0.0005,0.0001,32,2,16,0.3333,0.02913263,ReChorus/log/E5v2-step1c/DCCF-Grocery_and_Gourmet_Food-s0-377d99665e33a441.txt

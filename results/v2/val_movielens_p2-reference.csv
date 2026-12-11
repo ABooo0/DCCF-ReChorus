@@ -1,0 +1,2 @@
+dataset,model,seed,epoch_limit,diagnostics,lr,batch_size,temp,ssl_reg,emb_reg,cen_reg,n_intents,n_layers,time_mode,time_ref,time_window,beta,proto_reg,balance_reg,intent_routing,intent_temp,best_epoch,dev_sampled_NDCG@10,dev_full_NDCG@10,log
+ML_1MTOPK,TIDCCF,0,80,True,0.001,2048,1.0,0.001,2.5e-05,0.005,128,2,both,user,10.0,0.2,0.01,0.01,dot,0.2,7,0.3250,0.04162212,ReChorus/log/E5v2-p2-reference/TIDCCF-ML_1MTOPK-s0-6e441cc4874d44a3.txt

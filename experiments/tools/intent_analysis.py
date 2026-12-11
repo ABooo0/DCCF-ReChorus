@@ -7,7 +7,10 @@ from pathlib import Path
 import torch
 from torch.nn import functional as F
 
-from full_rank import load_run
+if __package__:
+    from .full_rank import load_run
+else:
+    from full_rank import load_run
 
 
 @torch.no_grad()

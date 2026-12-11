@@ -1,0 +1,120 @@
+{
+  "dataset": "Grocery_and_Gourmet_Food",
+  "parameters": {
+    "lr": 0.0003,
+    "batch_size": 2048,
+    "temp": 1.0,
+    "ssl_reg": 0.001,
+    "emb_reg": 0.0005,
+    "cen_reg": 0.0001,
+    "n_intents": 32,
+    "n_layers": 2
+  },
+  "selected": {
+    "dataset": "Grocery_and_Gourmet_Food",
+    "model": "DCCF",
+    "seed": "0",
+    "epoch_limit": "80",
+    "diagnostics": "True",
+    "lr": "0.0003",
+    "batch_size": "2048",
+    "temp": "1.0",
+    "ssl_reg": "0.001",
+    "emb_reg": "0.0005",
+    "cen_reg": "0.0001",
+    "n_intents": "32",
+    "n_layers": "2",
+    "best_epoch": "47",
+    "dev_sampled_NDCG@10": "0.3744",
+    "dev_full_NDCG@10": "0.03294022",
+    "log": "ReChorus/log/E5v2-step1b/DCCF-Grocery_and_Gourmet_Food-s0-922034163d295cac.txt"
+  },
+  "control": {
+    "dataset": "Grocery_and_Gourmet_Food",
+    "model": "DCCF",
+    "seed": "0",
+    "epoch_limit": "80",
+    "diagnostics": "True",
+    "lr": "0.001",
+    "batch_size": "2048",
+    "temp": "1.0",
+    "ssl_reg": "0.001",
+    "emb_reg": "2.5e-05",
+    "cen_reg": "0.005",
+    "n_intents": "128",
+    "n_layers": "2",
+    "best_epoch": "2",
+    "dev_sampled_NDCG@10": "0.3343",
+    "dev_full_NDCG@10": "0.02920944",
+    "log": "ReChorus/log/E5v2-control/DCCF-Grocery_and_Gourmet_Food-s0-2ea465e5a1164228.txt"
+  },
+  "historical_v1_sampled": 0.3352,
+  "improvement_over_dev_only_control": {
+    "dev_sampled_NDCG@10": 0.040100000000000025,
+    "dev_full_NDCG@10": 0.0037307799999999995
+  },
+  "selected_epoch_diagnostics": {
+    "stage": "E5v2-step1b",
+    "run": "DCCF-Grocery_and_Gourmet_Food-s0-922034163d295cac",
+    "epoch": 47,
+    "dev_NDCG@10": 0.3743585611951107,
+    "bpr_loss": 0.04487726464867592,
+    "emb_loss": 0.07002832740545273,
+    "cen_loss": 0.002005415502935648,
+    "cl_loss": 0.08221877366304398,
+    "mean_output_norm": 2.674549102783203,
+    "mean_initial_norm": 0.18594057857990265,
+    "mean_prototype_norm_user": 0.6459006071090698,
+    "mean_top_probability_user": 0.03243139170312718,
+    "mean_assignment_entropy_user": 3.465571551571035,
+    "effective_intents_user": 31.99993949345225,
+    "mutual_information_user": 0.0001624603972869565,
+    "mean_prototype_norm_item": 0.43910035490989685,
+    "mean_top_probability_item": 0.03169913703981623,
+    "mean_assignment_entropy_item": 3.4657112528616953,
+    "effective_intents_item": 31.99997898584767,
+    "mutual_information_item": 2.3993245555242737e-05,
+    "output_norm_ratio": 14.383891473339114
+  },
+  "gate": {
+    "best_epoch_at_least_10": true,
+    "both_metrics_above_control": true,
+    "sampled_above_historical_v1": true,
+    "both_sides_flat_below_2_over_k": true
+  },
+  "stages": {
+    "control": {
+      "table": "results/v2/val_grocery_control.csv",
+      "selected_log": "ReChorus/log/E5v2-control/DCCF-Grocery_and_Gourmet_Food-s0-2ea465e5a1164228.txt",
+      "pareto_frontier": [
+        "ReChorus/log/E5v2-control/DCCF-Grocery_and_Gourmet_Food-s0-2ea465e5a1164228.txt"
+      ]
+    },
+    "1a": {
+      "table": "results/v2/val_grocery_step1a.csv",
+      "selected_log": "ReChorus/log/E5v2-step1a/DCCF-Grocery_and_Gourmet_Food-s0-2b1ad9c12309be29.txt",
+      "pareto_frontier": [
+        "ReChorus/log/E5v2-step1a/DCCF-Grocery_and_Gourmet_Food-s0-2b1ad9c12309be29.txt"
+      ]
+    },
+    "1b": {
+      "table": "results/v2/val_grocery_step1b.csv",
+      "selected_log": "ReChorus/log/E5v2-step1b/DCCF-Grocery_and_Gourmet_Food-s0-922034163d295cac.txt",
+      "pareto_frontier": [
+        "ReChorus/log/E5v2-step1b/DCCF-Grocery_and_Gourmet_Food-s0-922034163d295cac.txt",
+        "ReChorus/log/E5v2-step1b/DCCF-Grocery_and_Gourmet_Food-s0-bd6546f3a2753cc5.txt",
+        "ReChorus/log/E5v2-step1b/DCCF-Grocery_and_Gourmet_Food-s0-f01fa3a0f5cd4c23.txt",
+        "ReChorus/log/E5v2-step1b/DCCF-Grocery_and_Gourmet_Food-s0-cc8e13b4480267fe.txt"
+      ]
+    },
+    "1c": {
+      "table": "results/v2/val_grocery_step1c.csv",
+      "selected_log": "ReChorus/log/E5v2-step1b/DCCF-Grocery_and_Gourmet_Food-s0-922034163d295cac.txt",
+      "pareto_frontier": [
+        "ReChorus/log/E5v2-step1b/DCCF-Grocery_and_Gourmet_Food-s0-922034163d295cac.txt",
+        "ReChorus/log/E5v2-step1c/DCCF-Grocery_and_Gourmet_Food-s0-d7860d5de013cd2d.txt",
+        "ReChorus/log/E5v2-step1c/DCCF-Grocery_and_Gourmet_Food-s0-d8797a37d84d1074.txt"
+      ]
+    }
+  }
+}

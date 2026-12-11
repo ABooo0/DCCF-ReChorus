@@ -1,8 +1,10 @@
 """Assemble the course report and record the CSV origin of every table value."""
 
 import argparse
+import csv
 import json
 from pathlib import Path
+from statistics import mean
 
 from docx import Document
 from docx.enum.text import WD_ALIGN_PARAGRAPH
@@ -161,6 +163,26 @@ def add_figure(doc, tag, draft):
     p.alignment = WD_ALIGN_PARAGRAPH.CENTER
 
 
+def noise_analysis(source):
+    variants = (("LightGCN", ""), ("DCCF", ""), ("TIDCCF", "aug"), ("TIDCCF", "both"))
+    with source.open(encoding="utf-8", newline="") as handle:
+        rows = [row for row in csv.DictReader(handle) if row["noise_percent"] == "30"]
+    seeds = {int(row["seed"]) for row in rows}
+    indexed = {(row["model"], row["time_mode"], int(row["seed"])): row for row in rows}
+    expected = {(model, mode, seed) for model, mode in variants for seed in seeds}
+    if len(seeds) not in (1, 3) or len(indexed) != len(rows) or indexed.keys() != expected:
+        raise ValueError("Expected complete matched E7 comparisons for 30% noise")
+
+    def drops(column):
+        averages = [mean(float(indexed[model, mode, seed][column]) for seed in sorted(seeds))
+                    for model, mode in variants]
+        return "、".join(f"{value:.1f}%" for value in averages)
+
+    return (f"在 30% 噪声下，LightGCN、DCCF-v2、TIDCCF-v2 的 aug 和 both 四组采样 NDCG@10"
+            f" 的平均相对降幅依次为 {drops('relative_drop_percent')}。"
+            f"全量排序的对应降幅为 {drops('relative_full_drop_percent')}。负降幅表示测试排序改善。")
+
+
 def content_lines(path):
     for line in path.read_text(encoding="utf-8").splitlines():
         if line == "@methods":
@@ -196,6 +218,10 @@ def assemble(template, output, binding_path, draft):
             add_equation(doc, line.split(maxsplit=1)[1])
         elif line in FIGURES:
             add_figure(doc, line, draft)
+            if line == "@noise":
+                source = RESULTS / "noise_robustness.csv"
+                if not draft or source.is_file():
+                    doc.add_paragraph(noise_analysis(source))
         elif line in TABLES:
             caption, headers, rows, widths, note = TABLES[line]()
             add_three_line_table(doc, caption, headers, rows, widths, RESULTS, bindings,

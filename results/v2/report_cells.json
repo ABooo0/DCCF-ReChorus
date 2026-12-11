@@ -1,0 +1,1574 @@
+[
+  {
+    "csv": "protocol_comparison.csv",
+    "where": {
+      "dataset": "Grocery_and_Gourmet_Food",
+      "model": "POP"
+    },
+    "columns": [
+      "sampled_NDCG@10_mean"
+    ],
+    "format": "{:.5f}",
+    "table": 1,
+    "row": 2,
+    "column": 2
+  },
+  {
+    "csv": "protocol_comparison.csv",
+    "where": {
+      "dataset": "Grocery_and_Gourmet_Food",
+      "model": "POP"
+    },
+    "columns": [
+      "full_catalog_NDCG@10_mean"
+    ],
+    "format": "{:.5f}",
+    "table": 1,
+    "row": 2,
+    "column": 3
+  },
+  {
+    "csv": "protocol_comparison.csv",
+    "where": {
+      "dataset": "ML_1MTOPK",
+      "model": "POP"
+    },
+    "columns": [
+      "sampled_NDCG@10_mean"
+    ],
+    "format": "{:.5f}",
+    "table": 1,
+    "row": 2,
+    "column": 4
+  },
+  {
+    "csv": "protocol_comparison.csv",
+    "where": {
+      "dataset": "ML_1MTOPK",
+      "model": "POP"
+    },
+    "columns": [
+      "full_catalog_NDCG@10_mean"
+    ],
+    "format": "{:.5f}",
+    "table": 1,
+    "row": 2,
+    "column": 5
+  },
+  {
+    "csv": "protocol_comparison.csv",
+    "where": {
+      "dataset": "Grocery_and_Gourmet_Food",
+      "model": "BPRMF"
+    },
+    "columns": [
+      "sampled_NDCG@10_mean",
+      "sampled_sample_sd"
+    ],
+    "format": "{:.5f} ± {:.5f}",
+    "table": 1,
+    "row": 3,
+    "column": 2
+  },
+  {
+    "csv": "protocol_comparison.csv",
+    "where": {
+      "dataset": "Grocery_and_Gourmet_Food",
+      "model": "BPRMF"
+    },
+    "columns": [
+      "full_catalog_NDCG@10_mean",
+      "full_catalog_sample_sd"
+    ],
+    "format": "{:.5f} ± {:.5f}",
+    "table": 1,
+    "row": 3,
+    "column": 3
+  },
+  {
+    "csv": "protocol_comparison.csv",
+    "where": {
+      "dataset": "ML_1MTOPK",
+      "model": "BPRMF"
+    },
+    "columns": [
+      "sampled_NDCG@10_mean",
+      "sampled_sample_sd"
+    ],
+    "format": "{:.5f} ± {:.5f}",
+    "table": 1,
+    "row": 3,
+    "column": 4
+  },
+  {
+    "csv": "protocol_comparison.csv",
+    "where": {
+      "dataset": "ML_1MTOPK",
+      "model": "BPRMF"
+    },
+    "columns": [
+      "full_catalog_NDCG@10_mean",
+      "full_catalog_sample_sd"
+    ],
+    "format": "{:.5f} ± {:.5f}",
+    "table": 1,
+    "row": 3,
+    "column": 5
+  },
+  {
+    "csv": "protocol_comparison.csv",
+    "where": {
+      "dataset": "Grocery_and_Gourmet_Food",
+      "model": "LightGCN"
+    },
+    "columns": [
+      "sampled_NDCG@10_mean",
+      "sampled_sample_sd"
+    ],
+    "format": "{:.5f} ± {:.5f}",
+    "table": 1,
+    "row": 4,
+    "column": 2
+  },
+  {
+    "csv": "protocol_comparison.csv",
+    "where": {
+      "dataset": "Grocery_and_Gourmet_Food",
+      "model": "LightGCN"
+    },
+    "columns": [
+      "full_catalog_NDCG@10_mean",
+      "full_catalog_sample_sd"
+    ],
+    "format": "{:.5f} ± {:.5f}",
+    "table": 1,
+    "row": 4,
+    "column": 3
+  },
+  {
+    "csv": "protocol_comparison.csv",
+    "where": {
+      "dataset": "ML_1MTOPK",
+      "model": "LightGCN"
+    },
+    "columns": [
+      "sampled_NDCG@10_mean",
+      "sampled_sample_sd"
+    ],
+    "format": "{:.5f} ± {:.5f}",
+    "table": 1,
+    "row": 4,
+    "column": 4
+  },
+  {
+    "csv": "protocol_comparison.csv",
+    "where": {
+      "dataset": "ML_1MTOPK",
+      "model": "LightGCN"
+    },
+    "columns": [
+      "full_catalog_NDCG@10_mean",
+      "full_catalog_sample_sd"
+    ],
+    "format": "{:.5f} ± {:.5f}",
+    "table": 1,
+    "row": 4,
+    "column": 5
+  },
+  {
+    "csv": "protocol_comparison.csv",
+    "where": {
+      "dataset": "Grocery_and_Gourmet_Food",
+      "model": "BUIR"
+    },
+    "columns": [
+      "sampled_NDCG@10_mean",
+      "sampled_sample_sd"
+    ],
+    "format": "{:.5f} ± {:.5f}",
+    "table": 1,
+    "row": 5,
+    "column": 2
+  },
+  {
+    "csv": "protocol_comparison.csv",
+    "where": {
+      "dataset": "Grocery_and_Gourmet_Food",
+      "model": "BUIR"
+    },
+    "columns": [
+      "full_catalog_NDCG@10_mean",
+      "full_catalog_sample_sd"
+    ],
+    "format": "{:.5f} ± {:.5f}",
+    "table": 1,
+    "row": 5,
+    "column": 3
+  },
+  {
+    "csv": "protocol_comparison.csv",
+    "where": {
+      "dataset": "ML_1MTOPK",
+      "model": "BUIR"
+    },
+    "columns": [
+      "sampled_NDCG@10_mean",
+      "sampled_sample_sd"
+    ],
+    "format": "{:.5f} ± {:.5f}",
+    "table": 1,
+    "row": 5,
+    "column": 4
+  },
+  {
+    "csv": "protocol_comparison.csv",
+    "where": {
+      "dataset": "ML_1MTOPK",
+      "model": "BUIR"
+    },
+    "columns": [
+      "full_catalog_NDCG@10_mean",
+      "full_catalog_sample_sd"
+    ],
+    "format": "{:.5f} ± {:.5f}",
+    "table": 1,
+    "row": 5,
+    "column": 5
+  },
+  {
+    "csv": "protocol_comparison.csv",
+    "where": {
+      "dataset": "Grocery_and_Gourmet_Food",
+      "model": "DirectAU"
+    },
+    "columns": [
+      "sampled_NDCG@10_mean",
+      "sampled_sample_sd"
+    ],
+    "format": "{:.5f} ± {:.5f}",
+    "table": 1,
+    "row": 6,
+    "column": 2
+  },
+  {
+    "csv": "protocol_comparison.csv",
+    "where": {
+      "dataset": "Grocery_and_Gourmet_Food",
+      "model": "DirectAU"
+    },
+    "columns": [
+      "full_catalog_NDCG@10_mean",
+      "full_catalog_sample_sd"
+    ],
+    "format": "{:.5f} ± {:.5f}",
+    "table": 1,
+    "row": 6,
+    "column": 3
+  },
+  {
+    "csv": "protocol_comparison.csv",
+    "where": {
+      "dataset": "ML_1MTOPK",
+      "model": "DirectAU"
+    },
+    "columns": [
+      "sampled_NDCG@10_mean",
+      "sampled_sample_sd"
+    ],
+    "format": "{:.5f} ± {:.5f}",
+    "table": 1,
+    "row": 6,
+    "column": 4
+  },
+  {
+    "csv": "protocol_comparison.csv",
+    "where": {
+      "dataset": "ML_1MTOPK",
+      "model": "DirectAU"
+    },
+    "columns": [
+      "full_catalog_NDCG@10_mean",
+      "full_catalog_sample_sd"
+    ],
+    "format": "{:.5f} ± {:.5f}",
+    "table": 1,
+    "row": 6,
+    "column": 5
+  },
+  {
+    "csv": "protocol_comparison.csv",
+    "where": {
+      "dataset": "Grocery_and_Gourmet_Food",
+      "model": "DCCF"
+    },
+    "columns": [
+      "sampled_NDCG@10_mean",
+      "sampled_sample_sd"
+    ],
+    "format": "{:.5f} ± {:.5f}",
+    "table": 1,
+    "row": 7,
+    "column": 2
+  },
+  {
+    "csv": "protocol_comparison.csv",
+    "where": {
+      "dataset": "Grocery_and_Gourmet_Food",
+      "model": "DCCF"
+    },
+    "columns": [
+      "full_catalog_NDCG@10_mean",
+      "full_catalog_sample_sd"
+    ],
+    "format": "{:.5f} ± {:.5f}",
+    "table": 1,
+    "row": 7,
+    "column": 3
+  },
+  {
+    "csv": "protocol_comparison.csv",
+    "where": {
+      "dataset": "ML_1MTOPK",
+      "model": "DCCF"
+    },
+    "columns": [
+      "sampled_NDCG@10_mean",
+      "sampled_sample_sd"
+    ],
+    "format": "{:.5f} ± {:.5f}",
+    "table": 1,
+    "row": 7,
+    "column": 4
+  },
+  {
+    "csv": "protocol_comparison.csv",
+    "where": {
+      "dataset": "ML_1MTOPK",
+      "model": "DCCF"
+    },
+    "columns": [
+      "full_catalog_NDCG@10_mean",
+      "full_catalog_sample_sd"
+    ],
+    "format": "{:.5f} ± {:.5f}",
+    "table": 1,
+    "row": 7,
+    "column": 5
+  },
+  {
+    "csv": "protocol_comparison.csv",
+    "where": {
+      "dataset": "Grocery_and_Gourmet_Food",
+      "model": "TIDCCF"
+    },
+    "columns": [
+      "sampled_NDCG@10_mean",
+      "sampled_sample_sd"
+    ],
+    "format": "{:.5f} ± {:.5f}",
+    "table": 1,
+    "row": 8,
+    "column": 2
+  },
+  {
+    "csv": "protocol_comparison.csv",
+    "where": {
+      "dataset": "Grocery_and_Gourmet_Food",
+      "model": "TIDCCF"
+    },
+    "columns": [
+      "full_catalog_NDCG@10_mean",
+      "full_catalog_sample_sd"
+    ],
+    "format": "{:.5f} ± {:.5f}",
+    "table": 1,
+    "row": 8,
+    "column": 3
+  },
+  {
+    "csv": "protocol_comparison.csv",
+    "where": {
+      "dataset": "ML_1MTOPK",
+      "model": "TIDCCF"
+    },
+    "columns": [
+      "sampled_NDCG@10_mean",
+      "sampled_sample_sd"
+    ],
+    "format": "{:.5f} ± {:.5f}",
+    "table": 1,
+    "row": 8,
+    "column": 4
+  },
+  {
+    "csv": "protocol_comparison.csv",
+    "where": {
+      "dataset": "ML_1MTOPK",
+      "model": "TIDCCF"
+    },
+    "columns": [
+      "full_catalog_NDCG@10_mean",
+      "full_catalog_sample_sd"
+    ],
+    "format": "{:.5f} ± {:.5f}",
+    "table": 1,
+    "row": 8,
+    "column": 5
+  },
+  {
+    "csv": "checkpoint_selection.csv",
+    "where": {
+      "dataset": "Grocery_and_Gourmet_Food",
+      "model": "DCCF",
+      "seed": "0"
+    },
+    "columns": [
+      "sampled_dev_best_epoch"
+    ],
+    "format": "{:.0f}",
+    "table": 2,
+    "row": 2,
+    "column": 2
+  },
+  {
+    "csv": "checkpoint_selection.csv",
+    "where": {
+      "dataset": "Grocery_and_Gourmet_Food",
+      "model": "DCCF",
+      "seed": "0"
+    },
+    "columns": [
+      "sampled_dev_sampled_test_NDCG@10"
+    ],
+    "format": "{:.5f}",
+    "table": 2,
+    "row": 2,
+    "column": 3
+  },
+  {
+    "csv": "checkpoint_selection.csv",
+    "where": {
+      "dataset": "Grocery_and_Gourmet_Food",
+      "model": "DCCF",
+      "seed": "0"
+    },
+    "columns": [
+      "sampled_dev_full_test_NDCG@10"
+    ],
+    "format": "{:.5f}",
+    "table": 2,
+    "row": 2,
+    "column": 4
+  },
+  {
+    "csv": "checkpoint_selection.csv",
+    "where": {
+      "dataset": "Grocery_and_Gourmet_Food",
+      "model": "DCCF",
+      "seed": "0"
+    },
+    "columns": [
+      "full_dev_best_epoch"
+    ],
+    "format": "{:.0f}",
+    "table": 2,
+    "row": 2,
+    "column": 5
+  },
+  {
+    "csv": "checkpoint_selection.csv",
+    "where": {
+      "dataset": "Grocery_and_Gourmet_Food",
+      "model": "DCCF",
+      "seed": "0"
+    },
+    "columns": [
+      "full_dev_sampled_test_NDCG@10"
+    ],
+    "format": "{:.5f}",
+    "table": 2,
+    "row": 2,
+    "column": 6
+  },
+  {
+    "csv": "checkpoint_selection.csv",
+    "where": {
+      "dataset": "Grocery_and_Gourmet_Food",
+      "model": "DCCF",
+      "seed": "0"
+    },
+    "columns": [
+      "full_dev_full_test_NDCG@10"
+    ],
+    "format": "{:.5f}",
+    "table": 2,
+    "row": 2,
+    "column": 7
+  },
+  {
+    "csv": "checkpoint_selection.csv",
+    "where": {
+      "dataset": "Grocery_and_Gourmet_Food",
+      "model": "TIDCCF",
+      "seed": "0"
+    },
+    "columns": [
+      "sampled_dev_best_epoch"
+    ],
+    "format": "{:.0f}",
+    "table": 2,
+    "row": 3,
+    "column": 2
+  },
+  {
+    "csv": "checkpoint_selection.csv",
+    "where": {
+      "dataset": "Grocery_and_Gourmet_Food",
+      "model": "TIDCCF",
+      "seed": "0"
+    },
+    "columns": [
+      "sampled_dev_sampled_test_NDCG@10"
+    ],
+    "format": "{:.5f}",
+    "table": 2,
+    "row": 3,
+    "column": 3
+  },
+  {
+    "csv": "checkpoint_selection.csv",
+    "where": {
+      "dataset": "Grocery_and_Gourmet_Food",
+      "model": "TIDCCF",
+      "seed": "0"
+    },
+    "columns": [
+      "sampled_dev_full_test_NDCG@10"
+    ],
+    "format": "{:.5f}",
+    "table": 2,
+    "row": 3,
+    "column": 4
+  },
+  {
+    "csv": "checkpoint_selection.csv",
+    "where": {
+      "dataset": "Grocery_and_Gourmet_Food",
+      "model": "TIDCCF",
+      "seed": "0"
+    },
+    "columns": [
+      "full_dev_best_epoch"
+    ],
+    "format": "{:.0f}",
+    "table": 2,
+    "row": 3,
+    "column": 5
+  },
+  {
+    "csv": "checkpoint_selection.csv",
+    "where": {
+      "dataset": "Grocery_and_Gourmet_Food",
+      "model": "TIDCCF",
+      "seed": "0"
+    },
+    "columns": [
+      "full_dev_sampled_test_NDCG@10"
+    ],
+    "format": "{:.5f}",
+    "table": 2,
+    "row": 3,
+    "column": 6
+  },
+  {
+    "csv": "checkpoint_selection.csv",
+    "where": {
+      "dataset": "Grocery_and_Gourmet_Food",
+      "model": "TIDCCF",
+      "seed": "0"
+    },
+    "columns": [
+      "full_dev_full_test_NDCG@10"
+    ],
+    "format": "{:.5f}",
+    "table": 2,
+    "row": 3,
+    "column": 7
+  },
+  {
+    "csv": "checkpoint_selection.csv",
+    "where": {
+      "dataset": "ML_1MTOPK",
+      "model": "DCCF",
+      "seed": "0"
+    },
+    "columns": [
+      "sampled_dev_best_epoch"
+    ],
+    "format": "{:.0f}",
+    "table": 2,
+    "row": 4,
+    "column": 2
+  },
+  {
+    "csv": "checkpoint_selection.csv",
+    "where": {
+      "dataset": "ML_1MTOPK",
+      "model": "DCCF",
+      "seed": "0"
+    },
+    "columns": [
+      "sampled_dev_sampled_test_NDCG@10"
+    ],
+    "format": "{:.5f}",
+    "table": 2,
+    "row": 4,
+    "column": 3
+  },
+  {
+    "csv": "checkpoint_selection.csv",
+    "where": {
+      "dataset": "ML_1MTOPK",
+      "model": "DCCF",
+      "seed": "0"
+    },
+    "columns": [
+      "sampled_dev_full_test_NDCG@10"
+    ],
+    "format": "{:.5f}",
+    "table": 2,
+    "row": 4,
+    "column": 4
+  },
+  {
+    "csv": "checkpoint_selection.csv",
+    "where": {
+      "dataset": "ML_1MTOPK",
+      "model": "DCCF",
+      "seed": "0"
+    },
+    "columns": [
+      "full_dev_best_epoch"
+    ],
+    "format": "{:.0f}",
+    "table": 2,
+    "row": 4,
+    "column": 5
+  },
+  {
+    "csv": "checkpoint_selection.csv",
+    "where": {
+      "dataset": "ML_1MTOPK",
+      "model": "DCCF",
+      "seed": "0"
+    },
+    "columns": [
+      "full_dev_sampled_test_NDCG@10"
+    ],
+    "format": "{:.5f}",
+    "table": 2,
+    "row": 4,
+    "column": 6
+  },
+  {
+    "csv": "checkpoint_selection.csv",
+    "where": {
+      "dataset": "ML_1MTOPK",
+      "model": "DCCF",
+      "seed": "0"
+    },
+    "columns": [
+      "full_dev_full_test_NDCG@10"
+    ],
+    "format": "{:.5f}",
+    "table": 2,
+    "row": 4,
+    "column": 7
+  },
+  {
+    "csv": "checkpoint_selection.csv",
+    "where": {
+      "dataset": "ML_1MTOPK",
+      "model": "TIDCCF",
+      "seed": "0"
+    },
+    "columns": [
+      "sampled_dev_best_epoch"
+    ],
+    "format": "{:.0f}",
+    "table": 2,
+    "row": 5,
+    "column": 2
+  },
+  {
+    "csv": "checkpoint_selection.csv",
+    "where": {
+      "dataset": "ML_1MTOPK",
+      "model": "TIDCCF",
+      "seed": "0"
+    },
+    "columns": [
+      "sampled_dev_sampled_test_NDCG@10"
+    ],
+    "format": "{:.5f}",
+    "table": 2,
+    "row": 5,
+    "column": 3
+  },
+  {
+    "csv": "checkpoint_selection.csv",
+    "where": {
+      "dataset": "ML_1MTOPK",
+      "model": "TIDCCF",
+      "seed": "0"
+    },
+    "columns": [
+      "sampled_dev_full_test_NDCG@10"
+    ],
+    "format": "{:.5f}",
+    "table": 2,
+    "row": 5,
+    "column": 4
+  },
+  {
+    "csv": "checkpoint_selection.csv",
+    "where": {
+      "dataset": "ML_1MTOPK",
+      "model": "TIDCCF",
+      "seed": "0"
+    },
+    "columns": [
+      "full_dev_best_epoch"
+    ],
+    "format": "{:.0f}",
+    "table": 2,
+    "row": 5,
+    "column": 5
+  },
+  {
+    "csv": "checkpoint_selection.csv",
+    "where": {
+      "dataset": "ML_1MTOPK",
+      "model": "TIDCCF",
+      "seed": "0"
+    },
+    "columns": [
+      "full_dev_sampled_test_NDCG@10"
+    ],
+    "format": "{:.5f}",
+    "table": 2,
+    "row": 5,
+    "column": 6
+  },
+  {
+    "csv": "checkpoint_selection.csv",
+    "where": {
+      "dataset": "ML_1MTOPK",
+      "model": "TIDCCF",
+      "seed": "0"
+    },
+    "columns": [
+      "full_dev_full_test_NDCG@10"
+    ],
+    "format": "{:.5f}",
+    "table": 2,
+    "row": 5,
+    "column": 7
+  },
+  {
+    "csv": "ablation_summary.csv",
+    "where": {
+      "dataset": "Grocery_and_Gourmet_Food",
+      "model": "DCCF",
+      "variant": "main-e3-seeds"
+    },
+    "columns": [
+      "NDCG@10_mean",
+      "NDCG@10_sample_sd"
+    ],
+    "format": "{:.5f} ± {:.5f}",
+    "table": 3,
+    "row": 2,
+    "column": 2
+  },
+  {
+    "csv": "ablation_summary.csv",
+    "where": {
+      "dataset": "Grocery_and_Gourmet_Food",
+      "model": "DCCF",
+      "variant": "main-e3-seeds"
+    },
+    "columns": [
+      "full_NDCG@10_mean",
+      "full_NDCG@10_sample_sd"
+    ],
+    "format": "{:.5f} ± {:.5f}",
+    "table": 3,
+    "row": 2,
+    "column": 3
+  },
+  {
+    "csv": "ablation_summary.csv",
+    "where": {
+      "dataset": "ML_1MTOPK",
+      "model": "DCCF",
+      "variant": "main-e3-seeds"
+    },
+    "columns": [
+      "NDCG@10_mean",
+      "NDCG@10_sample_sd"
+    ],
+    "format": "{:.5f} ± {:.5f}",
+    "table": 3,
+    "row": 2,
+    "column": 4
+  },
+  {
+    "csv": "ablation_summary.csv",
+    "where": {
+      "dataset": "ML_1MTOPK",
+      "model": "DCCF",
+      "variant": "main-e3-seeds"
+    },
+    "columns": [
+      "full_NDCG@10_mean",
+      "full_NDCG@10_sample_sd"
+    ],
+    "format": "{:.5f} ± {:.5f}",
+    "table": 3,
+    "row": 2,
+    "column": 5
+  },
+  {
+    "csv": "ablation_summary.csv",
+    "where": {
+      "dataset": "Grocery_and_Gourmet_Food",
+      "model": "DCCF",
+      "variant": "E3v2-no-int-frozen-v2"
+    },
+    "columns": [
+      "NDCG@10_mean",
+      "NDCG@10_sample_sd"
+    ],
+    "format": "{:.5f} ± {:.5f}",
+    "table": 3,
+    "row": 3,
+    "column": 2
+  },
+  {
+    "csv": "ablation_summary.csv",
+    "where": {
+      "dataset": "Grocery_and_Gourmet_Food",
+      "model": "DCCF",
+      "variant": "E3v2-no-int-frozen-v2"
+    },
+    "columns": [
+      "full_NDCG@10_mean",
+      "full_NDCG@10_sample_sd"
+    ],
+    "format": "{:.5f} ± {:.5f}",
+    "table": 3,
+    "row": 3,
+    "column": 3
+  },
+  {
+    "csv": "ablation_summary.csv",
+    "where": {
+      "dataset": "ML_1MTOPK",
+      "model": "DCCF",
+      "variant": "E3v2-no-int-frozen-v2"
+    },
+    "columns": [
+      "NDCG@10_mean",
+      "NDCG@10_sample_sd"
+    ],
+    "format": "{:.5f} ± {:.5f}",
+    "table": 3,
+    "row": 3,
+    "column": 4
+  },
+  {
+    "csv": "ablation_summary.csv",
+    "where": {
+      "dataset": "ML_1MTOPK",
+      "model": "DCCF",
+      "variant": "E3v2-no-int-frozen-v2"
+    },
+    "columns": [
+      "full_NDCG@10_mean",
+      "full_NDCG@10_sample_sd"
+    ],
+    "format": "{:.5f} ± {:.5f}",
+    "table": 3,
+    "row": 3,
+    "column": 5
+  },
+  {
+    "csv": "ablation_summary.csv",
+    "where": {
+      "dataset": "Grocery_and_Gourmet_Food",
+      "model": "DCCF",
+      "variant": "E3v2-no-gaa-frozen-v2"
+    },
+    "columns": [
+      "NDCG@10_mean",
+      "NDCG@10_sample_sd"
+    ],
+    "format": "{:.5f} ± {:.5f}",
+    "table": 3,
+    "row": 4,
+    "column": 2
+  },
+  {
+    "csv": "ablation_summary.csv",
+    "where": {
+      "dataset": "Grocery_and_Gourmet_Food",
+      "model": "DCCF",
+      "variant": "E3v2-no-gaa-frozen-v2"
+    },
+    "columns": [
+      "full_NDCG@10_mean",
+      "full_NDCG@10_sample_sd"
+    ],
+    "format": "{:.5f} ± {:.5f}",
+    "table": 3,
+    "row": 4,
+    "column": 3
+  },
+  {
+    "csv": "ablation_summary.csv",
+    "where": {
+      "dataset": "ML_1MTOPK",
+      "model": "DCCF",
+      "variant": "E3v2-no-gaa-frozen-v2"
+    },
+    "columns": [
+      "NDCG@10_mean",
+      "NDCG@10_sample_sd"
+    ],
+    "format": "{:.5f} ± {:.5f}",
+    "table": 3,
+    "row": 4,
+    "column": 4
+  },
+  {
+    "csv": "ablation_summary.csv",
+    "where": {
+      "dataset": "ML_1MTOPK",
+      "model": "DCCF",
+      "variant": "E3v2-no-gaa-frozen-v2"
+    },
+    "columns": [
+      "full_NDCG@10_mean",
+      "full_NDCG@10_sample_sd"
+    ],
+    "format": "{:.5f} ± {:.5f}",
+    "table": 3,
+    "row": 4,
+    "column": 5
+  },
+  {
+    "csv": "ablation_summary.csv",
+    "where": {
+      "dataset": "Grocery_and_Gourmet_Food",
+      "model": "DCCF",
+      "variant": "E3v2-no-iaa-frozen-v2"
+    },
+    "columns": [
+      "NDCG@10_mean",
+      "NDCG@10_sample_sd"
+    ],
+    "format": "{:.5f} ± {:.5f}",
+    "table": 3,
+    "row": 5,
+    "column": 2
+  },
+  {
+    "csv": "ablation_summary.csv",
+    "where": {
+      "dataset": "Grocery_and_Gourmet_Food",
+      "model": "DCCF",
+      "variant": "E3v2-no-iaa-frozen-v2"
+    },
+    "columns": [
+      "full_NDCG@10_mean",
+      "full_NDCG@10_sample_sd"
+    ],
+    "format": "{:.5f} ± {:.5f}",
+    "table": 3,
+    "row": 5,
+    "column": 3
+  },
+  {
+    "csv": "ablation_summary.csv",
+    "where": {
+      "dataset": "ML_1MTOPK",
+      "model": "DCCF",
+      "variant": "E3v2-no-iaa-frozen-v2"
+    },
+    "columns": [
+      "NDCG@10_mean",
+      "NDCG@10_sample_sd"
+    ],
+    "format": "{:.5f} ± {:.5f}",
+    "table": 3,
+    "row": 5,
+    "column": 4
+  },
+  {
+    "csv": "ablation_summary.csv",
+    "where": {
+      "dataset": "ML_1MTOPK",
+      "model": "DCCF",
+      "variant": "E3v2-no-iaa-frozen-v2"
+    },
+    "columns": [
+      "full_NDCG@10_mean",
+      "full_NDCG@10_sample_sd"
+    ],
+    "format": "{:.5f} ± {:.5f}",
+    "table": 3,
+    "row": 5,
+    "column": 5
+  },
+  {
+    "csv": "ablation_summary.csv",
+    "where": {
+      "dataset": "Grocery_and_Gourmet_Food",
+      "model": "DCCF",
+      "variant": "E3v2-no-cl-frozen-v2"
+    },
+    "columns": [
+      "NDCG@10_mean",
+      "NDCG@10_sample_sd"
+    ],
+    "format": "{:.5f} ± {:.5f}",
+    "table": 3,
+    "row": 6,
+    "column": 2
+  },
+  {
+    "csv": "ablation_summary.csv",
+    "where": {
+      "dataset": "Grocery_and_Gourmet_Food",
+      "model": "DCCF",
+      "variant": "E3v2-no-cl-frozen-v2"
+    },
+    "columns": [
+      "full_NDCG@10_mean",
+      "full_NDCG@10_sample_sd"
+    ],
+    "format": "{:.5f} ± {:.5f}",
+    "table": 3,
+    "row": 6,
+    "column": 3
+  },
+  {
+    "csv": "ablation_summary.csv",
+    "where": {
+      "dataset": "ML_1MTOPK",
+      "model": "DCCF",
+      "variant": "E3v2-no-cl-frozen-v2"
+    },
+    "columns": [
+      "NDCG@10_mean",
+      "NDCG@10_sample_sd"
+    ],
+    "format": "{:.5f} ± {:.5f}",
+    "table": 3,
+    "row": 6,
+    "column": 4
+  },
+  {
+    "csv": "ablation_summary.csv",
+    "where": {
+      "dataset": "ML_1MTOPK",
+      "model": "DCCF",
+      "variant": "E3v2-no-cl-frozen-v2"
+    },
+    "columns": [
+      "full_NDCG@10_mean",
+      "full_NDCG@10_sample_sd"
+    ],
+    "format": "{:.5f} ± {:.5f}",
+    "table": 3,
+    "row": 6,
+    "column": 5
+  },
+  {
+    "csv": "ablation_summary.csv",
+    "where": {
+      "dataset": "Grocery_and_Gourmet_Food",
+      "model": "DCCF",
+      "variant": "main"
+    },
+    "columns": [
+      "NDCG@10_mean",
+      "NDCG@10_sample_sd"
+    ],
+    "format": "{:.5f} ± {:.5f}",
+    "table": 4,
+    "row": 2,
+    "column": 2
+  },
+  {
+    "csv": "ablation_summary.csv",
+    "where": {
+      "dataset": "Grocery_and_Gourmet_Food",
+      "model": "DCCF",
+      "variant": "main"
+    },
+    "columns": [
+      "full_NDCG@10_mean",
+      "full_NDCG@10_sample_sd"
+    ],
+    "format": "{:.5f} ± {:.5f}",
+    "table": 4,
+    "row": 2,
+    "column": 3
+  },
+  {
+    "csv": "ablation_summary.csv",
+    "where": {
+      "dataset": "Grocery_and_Gourmet_Food",
+      "model": "TIDCCF",
+      "variant": "E4v2-intent-only-frozen-v2"
+    },
+    "columns": [
+      "NDCG@10_mean",
+      "NDCG@10_sample_sd"
+    ],
+    "format": "{:.5f} ± {:.5f}",
+    "table": 4,
+    "row": 3,
+    "column": 2
+  },
+  {
+    "csv": "ablation_summary.csv",
+    "where": {
+      "dataset": "Grocery_and_Gourmet_Food",
+      "model": "TIDCCF",
+      "variant": "E4v2-intent-only-frozen-v2"
+    },
+    "columns": [
+      "full_NDCG@10_mean",
+      "full_NDCG@10_sample_sd"
+    ],
+    "format": "{:.5f} ± {:.5f}",
+    "table": 4,
+    "row": 3,
+    "column": 3
+  },
+  {
+    "csv": "ablation_summary.csv",
+    "where": {
+      "dataset": "Grocery_and_Gourmet_Food",
+      "model": "TIDCCF",
+      "variant": "E4v2-time-only-frozen-v2"
+    },
+    "columns": [
+      "NDCG@10_mean",
+      "NDCG@10_sample_sd"
+    ],
+    "format": "{:.5f} ± {:.5f}",
+    "table": 4,
+    "row": 4,
+    "column": 2
+  },
+  {
+    "csv": "ablation_summary.csv",
+    "where": {
+      "dataset": "Grocery_and_Gourmet_Food",
+      "model": "TIDCCF",
+      "variant": "E4v2-time-only-frozen-v2"
+    },
+    "columns": [
+      "full_NDCG@10_mean",
+      "full_NDCG@10_sample_sd"
+    ],
+    "format": "{:.5f} ± {:.5f}",
+    "table": 4,
+    "row": 4,
+    "column": 3
+  },
+  {
+    "csv": "ablation_summary.csv",
+    "where": {
+      "dataset": "ML_1MTOPK",
+      "model": "DCCF",
+      "variant": "main"
+    },
+    "columns": [
+      "NDCG@10_mean",
+      "NDCG@10_sample_sd"
+    ],
+    "format": "{:.5f} ± {:.5f}",
+    "table": 4,
+    "row": 5,
+    "column": 2
+  },
+  {
+    "csv": "ablation_summary.csv",
+    "where": {
+      "dataset": "ML_1MTOPK",
+      "model": "DCCF",
+      "variant": "main"
+    },
+    "columns": [
+      "full_NDCG@10_mean",
+      "full_NDCG@10_sample_sd"
+    ],
+    "format": "{:.5f} ± {:.5f}",
+    "table": 4,
+    "row": 5,
+    "column": 3
+  },
+  {
+    "csv": "ablation_summary.csv",
+    "where": {
+      "dataset": "ML_1MTOPK",
+      "model": "DCCF",
+      "variant": "E4v2-matched-capacity-frozen-v2"
+    },
+    "columns": [
+      "NDCG@10_mean",
+      "NDCG@10_sample_sd"
+    ],
+    "format": "{:.5f} ± {:.5f}",
+    "table": 4,
+    "row": 6,
+    "column": 2
+  },
+  {
+    "csv": "ablation_summary.csv",
+    "where": {
+      "dataset": "ML_1MTOPK",
+      "model": "DCCF",
+      "variant": "E4v2-matched-capacity-frozen-v2"
+    },
+    "columns": [
+      "full_NDCG@10_mean",
+      "full_NDCG@10_sample_sd"
+    ],
+    "format": "{:.5f} ± {:.5f}",
+    "table": 4,
+    "row": 6,
+    "column": 3
+  },
+  {
+    "csv": "ablation_summary.csv",
+    "where": {
+      "dataset": "ML_1MTOPK",
+      "model": "TIDCCF",
+      "variant": "E4v2-intent-only-frozen-v2"
+    },
+    "columns": [
+      "NDCG@10_mean",
+      "NDCG@10_sample_sd"
+    ],
+    "format": "{:.5f} ± {:.5f}",
+    "table": 4,
+    "row": 7,
+    "column": 2
+  },
+  {
+    "csv": "ablation_summary.csv",
+    "where": {
+      "dataset": "ML_1MTOPK",
+      "model": "TIDCCF",
+      "variant": "E4v2-intent-only-frozen-v2"
+    },
+    "columns": [
+      "full_NDCG@10_mean",
+      "full_NDCG@10_sample_sd"
+    ],
+    "format": "{:.5f} ± {:.5f}",
+    "table": 4,
+    "row": 7,
+    "column": 3
+  },
+  {
+    "csv": "ablation_summary.csv",
+    "where": {
+      "dataset": "ML_1MTOPK",
+      "model": "TIDCCF",
+      "variant": "E4v2-time-only-frozen-v2"
+    },
+    "columns": [
+      "NDCG@10_mean",
+      "NDCG@10_sample_sd"
+    ],
+    "format": "{:.5f} ± {:.5f}",
+    "table": 4,
+    "row": 8,
+    "column": 2
+  },
+  {
+    "csv": "ablation_summary.csv",
+    "where": {
+      "dataset": "ML_1MTOPK",
+      "model": "TIDCCF",
+      "variant": "E4v2-time-only-frozen-v2"
+    },
+    "columns": [
+      "full_NDCG@10_mean",
+      "full_NDCG@10_sample_sd"
+    ],
+    "format": "{:.5f} ± {:.5f}",
+    "table": 4,
+    "row": 8,
+    "column": 3
+  },
+  {
+    "csv": "efficiency_rtx4060.csv",
+    "where": {
+      "dataset": "Grocery_and_Gourmet_Food",
+      "model": "LightGCN"
+    },
+    "columns": [
+      "first_epoch_seconds"
+    ],
+    "format": "{:.1f}",
+    "table": 5,
+    "row": 2,
+    "column": 2
+  },
+  {
+    "csv": "efficiency_rtx4060.csv",
+    "where": {
+      "dataset": "Grocery_and_Gourmet_Food",
+      "model": "LightGCN"
+    },
+    "columns": [
+      "median_epoch_seconds"
+    ],
+    "format": "{:.1f}",
+    "table": 5,
+    "row": 2,
+    "column": 3
+  },
+  {
+    "csv": "efficiency_rtx4060.csv",
+    "where": {
+      "dataset": "Grocery_and_Gourmet_Food",
+      "model": "LightGCN"
+    },
+    "columns": [
+      "peak_cuda_allocated_mib"
+    ],
+    "format": "{:.1f}",
+    "table": 5,
+    "row": 2,
+    "column": 4
+  },
+  {
+    "csv": "efficiency_rtx4060.csv",
+    "where": {
+      "dataset": "Grocery_and_Gourmet_Food",
+      "model": "DCCF"
+    },
+    "columns": [
+      "first_epoch_seconds"
+    ],
+    "format": "{:.1f}",
+    "table": 5,
+    "row": 3,
+    "column": 2
+  },
+  {
+    "csv": "efficiency_rtx4060.csv",
+    "where": {
+      "dataset": "Grocery_and_Gourmet_Food",
+      "model": "DCCF"
+    },
+    "columns": [
+      "median_epoch_seconds"
+    ],
+    "format": "{:.1f}",
+    "table": 5,
+    "row": 3,
+    "column": 3
+  },
+  {
+    "csv": "efficiency_rtx4060.csv",
+    "where": {
+      "dataset": "Grocery_and_Gourmet_Food",
+      "model": "DCCF"
+    },
+    "columns": [
+      "peak_cuda_allocated_mib"
+    ],
+    "format": "{:.1f}",
+    "table": 5,
+    "row": 3,
+    "column": 4
+  },
+  {
+    "csv": "efficiency_rtx4060.csv",
+    "where": {
+      "dataset": "Grocery_and_Gourmet_Food",
+      "model": "TIDCCF"
+    },
+    "columns": [
+      "first_epoch_seconds"
+    ],
+    "format": "{:.1f}",
+    "table": 5,
+    "row": 4,
+    "column": 2
+  },
+  {
+    "csv": "efficiency_rtx4060.csv",
+    "where": {
+      "dataset": "Grocery_and_Gourmet_Food",
+      "model": "TIDCCF"
+    },
+    "columns": [
+      "median_epoch_seconds"
+    ],
+    "format": "{:.1f}",
+    "table": 5,
+    "row": 4,
+    "column": 3
+  },
+  {
+    "csv": "efficiency_rtx4060.csv",
+    "where": {
+      "dataset": "Grocery_and_Gourmet_Food",
+      "model": "TIDCCF"
+    },
+    "columns": [
+      "peak_cuda_allocated_mib"
+    ],
+    "format": "{:.1f}",
+    "table": 5,
+    "row": 4,
+    "column": 4
+  },
+  {
+    "csv": "efficiency_rtx4060.csv",
+    "where": {
+      "dataset": "ML_1MTOPK",
+      "model": "LightGCN"
+    },
+    "columns": [
+      "first_epoch_seconds"
+    ],
+    "format": "{:.1f}",
+    "table": 5,
+    "row": 5,
+    "column": 2
+  },
+  {
+    "csv": "efficiency_rtx4060.csv",
+    "where": {
+      "dataset": "ML_1MTOPK",
+      "model": "LightGCN"
+    },
+    "columns": [
+      "median_epoch_seconds"
+    ],
+    "format": "{:.1f}",
+    "table": 5,
+    "row": 5,
+    "column": 3
+  },
+  {
+    "csv": "efficiency_rtx4060.csv",
+    "where": {
+      "dataset": "ML_1MTOPK",
+      "model": "LightGCN"
+    },
+    "columns": [
+      "peak_cuda_allocated_mib"
+    ],
+    "format": "{:.1f}",
+    "table": 5,
+    "row": 5,
+    "column": 4
+  },
+  {
+    "csv": "efficiency_rtx4060.csv",
+    "where": {
+      "dataset": "ML_1MTOPK",
+      "model": "DCCF"
+    },
+    "columns": [
+      "first_epoch_seconds"
+    ],
+    "format": "{:.1f}",
+    "table": 5,
+    "row": 6,
+    "column": 2
+  },
+  {
+    "csv": "efficiency_rtx4060.csv",
+    "where": {
+      "dataset": "ML_1MTOPK",
+      "model": "DCCF"
+    },
+    "columns": [
+      "median_epoch_seconds"
+    ],
+    "format": "{:.1f}",
+    "table": 5,
+    "row": 6,
+    "column": 3
+  },
+  {
+    "csv": "efficiency_rtx4060.csv",
+    "where": {
+      "dataset": "ML_1MTOPK",
+      "model": "DCCF"
+    },
+    "columns": [
+      "peak_cuda_allocated_mib"
+    ],
+    "format": "{:.1f}",
+    "table": 5,
+    "row": 6,
+    "column": 4
+  },
+  {
+    "csv": "efficiency_rtx4060.csv",
+    "where": {
+      "dataset": "ML_1MTOPK",
+      "model": "TIDCCF"
+    },
+    "columns": [
+      "first_epoch_seconds"
+    ],
+    "format": "{:.1f}",
+    "table": 5,
+    "row": 7,
+    "column": 2
+  },
+  {
+    "csv": "efficiency_rtx4060.csv",
+    "where": {
+      "dataset": "ML_1MTOPK",
+      "model": "TIDCCF"
+    },
+    "columns": [
+      "median_epoch_seconds"
+    ],
+    "format": "{:.1f}",
+    "table": 5,
+    "row": 7,
+    "column": 3
+  },
+  {
+    "csv": "efficiency_rtx4060.csv",
+    "where": {
+      "dataset": "ML_1MTOPK",
+      "model": "TIDCCF"
+    },
+    "columns": [
+      "peak_cuda_allocated_mib"
+    ],
+    "format": "{:.1f}",
+    "table": 5,
+    "row": 7,
+    "column": 4
+  }
+]
